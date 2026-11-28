@@ -1,5 +1,5 @@
-lank_issues_enabled: true
+blank_issues_enabled: true
 contact_links:
   - name: Support & Discussions
-    url: https://github.com/futureverse/discussions/
+    url: https://github.com/orgs/futureverse/discussions
     about: Got a question? Something is not working? Want to share an idea?

@@ -1,12 +1,12 @@
 ---
 name: Feature request
-about: Suggest an idea for this project (Please use future's 'Discussions' for Q&A)
+about: Suggest an idea for this project
 title: ''
 labels: 'feature request'
 assignees: ''
 
 ---
-(Please use <https://github.com/futureverse/discussions> for Q&A)
+(Please use <https://github.com/orgs/futureverse/discussions> for Q&A)
 
 **Wish or feature request**
 

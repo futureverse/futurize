@@ -1,12 +1,12 @@
 ---
 name: Bug report
-about: Create a report to help us improve (Please use future's 'Discussions' for Q&A)
+about: Create a report to help us improve
 title: ''
 labels: 'bug'
 assignees: ''
 
 ---
-(Please use <https://github.com/futureverse/discussions> for Q&A)
+(Please use <https://github.com/orgs/futureverse/discussions> for Q&A)
 
 
 **Describe the bug**
