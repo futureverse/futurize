@@ -14,31 +14,30 @@ function. Easy!
 \
 [`library`](https://rdrr.io/r/base/library.html)`(`[`futurize`](https://futurize.futureverse.org)`)`\
 [`plan`](https://future.futureverse.org/reference/plan.html)`(``multisession``)`\
-[`library`](https://rdrr.io/r/base/library.html)`(`[`DESeq2`](https://github.com/thelovelab/DESeq2)`)`\
+[`library`](https://rdrr.io/r/base/library.html)`(``DESeq2``)`\
 \
-`dds`` ``<-`` `[`DESeqDataSetFromMatrix`](https://rdrr.io/pkg/DESeq2/man/DESeqDataSet.html)`(``countData``, ``colData``, design ``=`` ``~`` ``condition``)`\
-`dds`` ``<-`` `[`DESeq`](https://rdrr.io/pkg/DESeq2/man/DESeq.html)`(``dds``)`` ``|>`` `[`futurize`](https://futurize.futureverse.org/reference/futurize.md)`(``)`
+`dds`` ``<-`` ``DESeqDataSetFromMatrix``(``countData``, ``colData``, design ``=`` ``~`` ``condition``)`\
+`dds`` ``<-`` ``DESeq``(``dds``)`` ``|>`` `[`futurize`](https://futurize.futureverse.org/reference/futurize.md)`(``)`
 
 ## Introduction
 
 This vignette demonstrates how to use this approach to parallelize the
-**[DESeq2](https://bioconductor.org/packages/DESeq2/)**
-[`DESeq()`](https://rdrr.io/pkg/DESeq2/man/DESeq.html) function.
+**[DESeq2](https://bioconductor.org/packages/DESeq2/)** `DESeq()`
+function.
 
 The **[DESeq2](https://bioconductor.org/packages/DESeq2/)** Bioconductor
 package provides methods to test for differential expression in RNA-seq
-data. The main function
-[`DESeq()`](https://rdrr.io/pkg/DESeq2/man/DESeq.html) runs a pipeline
-of gene-wise dispersion estimation, fitting, and statistical testing,
-which can be parallelized across genes.
+data. The main function `DESeq()` runs a pipeline of gene-wise
+dispersion estimation, fitting, and statistical testing, which can be
+parallelized across genes.
 
 ### Example: Running DESeq() in parallel
 
-The [`DESeq()`](https://rdrr.io/pkg/DESeq2/man/DESeq.html) function
-performs the full differential expression analysis:
+The `DESeq()` function performs the full differential expression
+analysis:
 
 \
-[`library`](https://rdrr.io/r/base/library.html)`(`[`DESeq2`](https://github.com/thelovelab/DESeq2)`)`\
+[`library`](https://rdrr.io/r/base/library.html)`(``DESeq2``)`\
 \
 `# Simulate data`\
 `n_genes`` ``<-`` ``100L`\
@@ -58,24 +57,24 @@ performs the full differential expression analysis:
 `  row.names ``=`` `[`colnames`](https://rdrr.io/pkg/BiocGenerics/man/row_colnames.html)`(``counts``)`\
 `)`\
 \
-`dds`` ``<-`` `[`DESeqDataSetFromMatrix`](https://rdrr.io/pkg/DESeq2/man/DESeqDataSet.html)`(`\
+`dds`` ``<-`` ``DESeqDataSetFromMatrix``(`\
 `  countData ``=`` ``counts``,`\
 `  colData ``=`` ``col_data``,`\
 `  design ``=`` ``~`` ``condition`\
 `)`\
 \
-`dds`` ``<-`` `[`DESeq`](https://rdrr.io/pkg/DESeq2/man/DESeq.html)`(``dds``)`\
-`res`` ``<-`` `[`results`](https://rdrr.io/pkg/DESeq2/man/results.html)`(``dds``)`
+`dds`` ``<-`` ``DESeq``(``dds``)`\
+`res`` ``<-`` ``results``(``dds``)`
 
-Here [`DESeq()`](https://rdrr.io/pkg/DESeq2/man/DESeq.html) runs
-sequentially, but we can easily make it run in parallel by piping to
+Here `DESeq()` runs sequentially, but we can easily make it run in
+parallel by piping to
 [`futurize()`](https://futurize.futureverse.org/reference/futurize.md):
 
 \
 [`library`](https://rdrr.io/r/base/library.html)`(`[`futurize`](https://futurize.futureverse.org)`)`\
 \
-`dds`` ``<-`` `[`DESeq`](https://rdrr.io/pkg/DESeq2/man/DESeq.html)`(``dds``)`` ``|>`` `[`futurize`](https://futurize.futureverse.org/reference/futurize.md)`(``)`\
-`res`` ``<-`` `[`results`](https://rdrr.io/pkg/DESeq2/man/results.html)`(``dds``)`
+`dds`` ``<-`` ``DESeq``(``dds``)`` ``|>`` `[`futurize`](https://futurize.futureverse.org/reference/futurize.md)`(``)`\
+`res`` ``<-`` ``results``(``dds``)`
 
 This will distribute the work across the available parallel workers,
 given that we have set up parallel workers, e.g.
@@ -102,6 +101,6 @@ and
 The following **DESeq2** functions are supported by
 [`futurize()`](https://futurize.futureverse.org/reference/futurize.md):
 
-- [`DESeq()`](https://rdrr.io/pkg/DESeq2/man/DESeq.html)
-- [`lfcShrink()`](https://rdrr.io/pkg/DESeq2/man/lfcShrink.html)
-- [`results()`](https://rdrr.io/pkg/DESeq2/man/results.html)
+- `DESeq()`
+- `lfcShrink()`
+- `results()`

@@ -260,25 +260,25 @@ for parallel transpilation.*
 Here are some examples:
 
 \
-`bumps`` ``<-`` ``bumphunter``::`[`bumphunter`](https://rdrr.io/pkg/bumphunter/man/bumphunter.html)`(``mat``, ``design``, chr ``=`` ``chr``, pos ``=`` ``pos``, cutoff ``=`` ``0.5``, B ``=`` ``100``)`` ``|>`` `[`futurize`](https://futurize.futureverse.org/reference/futurize.md)`(``)`\
+`bumps`` ``<-`` ``bumphunter``::``bumphunter``(``mat``, ``design``, chr ``=`` ``chr``, pos ``=`` ``pos``, cutoff ``=`` ``0.5``, B ``=`` ``100``)`` ``|>`` `[`futurize`](https://futurize.futureverse.org/reference/futurize.md)`(``)`\
 \
-`dds`` ``<-`` ``DESeq2``::`[`DESeq`](https://rdrr.io/pkg/DESeq2/man/DESeq.html)`(``dds``)`` ``|>`` `[`futurize`](https://futurize.futureverse.org/reference/futurize.md)`(``)`\
+`dds`` ``<-`` ``DESeq2``::``DESeq``(``dds``)`` ``|>`` `[`futurize`](https://futurize.futureverse.org/reference/futurize.md)`(``)`\
 \
-`res`` ``<-`` ``fgsea``::`[`fgsea`](https://rdrr.io/pkg/fgsea/man/fgsea.html)`(``pathways``, ``stats``)`` ``|>`` `[`futurize`](https://futurize.futureverse.org/reference/futurize.md)`(``)`\
+`res`` ``<-`` ``fgsea``::``fgsea``(``pathways``, ``stats``)`` ``|>`` `[`futurize`](https://futurize.futureverse.org/reference/futurize.md)`(``)`\
 \
 `se`` ``<-`` ``GenomicAlignments``::`[`summarizeOverlaps`](https://rdrr.io/pkg/GenomicAlignments/man/summarizeOverlaps-methods.html)`(``features``, ``bam_files``)`` ``|>`` `[`futurize`](https://futurize.futureverse.org/reference/futurize.md)`(``)`\
 \
-`es`` ``<-`` ``GSVA``::`[`gsva`](https://rdrr.io/pkg/GSVA/man/gsva.html)`(``GSVA``::`[`gsvaParam`](https://rdrr.io/pkg/GSVA/man/gsvaParam-class.html)`(``expr``, ``geneSets``)``)`` ``|>`` `[`futurize`](https://futurize.futureverse.org/reference/futurize.md)`(``)`\
+`es`` ``<-`` ``GSVA``::``gsva``(``GSVA``::``gsvaParam``(``expr``, ``geneSets``)``)`` ``|>`` `[`futurize`](https://futurize.futureverse.org/reference/futurize.md)`(``)`\
 \
 `counts`` ``<-`` ``Rsamtools``::`[`countBam`](https://rdrr.io/pkg/Rsamtools/man/scanBam.html)`(``bamViews``)`` ``|>`` `[`futurize`](https://futurize.futureverse.org/reference/futurize.md)`(``)`\
 \
-`sce`` ``<-`` ``scater``::`[`runPCA`](https://rdrr.io/pkg/BiocSingular/man/runPCA.html)`(``sce``)`` ``|>`` `[`futurize`](https://futurize.futureverse.org/reference/futurize.md)`(``)`\
+`sce`` ``<-`` ``scater``::``runPCA``(``sce``)`` ``|>`` `[`futurize`](https://futurize.futureverse.org/reference/futurize.md)`(``)`\
 \
-`qc`` ``<-`` ``scuttle``::`[`perFeatureQCMetrics`](https://rdrr.io/pkg/scuttle/man/perFeatureQCMetrics.html)`(``sce``)`` ``|>`` `[`futurize`](https://futurize.futureverse.org/reference/futurize.md)`(``)`\
+`qc`` ``<-`` ``scuttle``::``perFeatureQCMetrics``(``sce``)`` ``|>`` `[`futurize`](https://futurize.futureverse.org/reference/futurize.md)`(``)`\
 \
-`result`` ``<-`` ``SingleCellExperiment``::`[`applySCE`](https://rdrr.io/pkg/SingleCellExperiment/man/applySCE.html)`(``sce``, ``scuttle``::`[`perFeatureQCMetrics`](https://rdrr.io/pkg/scuttle/man/perFeatureQCMetrics.html)`)`` ``|>`` `[`futurize`](https://futurize.futureverse.org/reference/futurize.md)`(``)`\
+`result`` ``<-`` ``SingleCellExperiment``::``applySCE``(``sce``, ``scuttle``::``perFeatureQCMetrics``)`` ``|>`` `[`futurize`](https://futurize.futureverse.org/reference/futurize.md)`(``)`\
 `  `\
-`adjusted`` ``<-`` ``sva``::`[`ComBat`](https://rdrr.io/pkg/sva/man/ComBat.html)`(``dat ``=`` ``dat``, batch ``=`` ``batch``)`` ``|>`` `[`futurize`](https://futurize.futureverse.org/reference/futurize.md)`(``)`
+`adjusted`` ``<-`` ``sva``::``ComBat``(``dat ``=`` ``dat``, batch ``=`` ``batch``)`` ``|>`` `[`futurize`](https://futurize.futureverse.org/reference/futurize.md)`(``)`
 
 ## Installation
 

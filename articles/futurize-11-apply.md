@@ -178,7 +178,7 @@ to identify the
 be futurized. Using the default progress handler, the above output and
 progress reporting will appear as:
 
-```
+```plain
 x = 1
 x = 2
 ...

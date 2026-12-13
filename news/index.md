@@ -1,6 +1,12 @@
 # Changelog
 
+## Version (development version)
+
+- …
+
 ## Version 1.2.0
+
+CRAN release: 2026-11-23
 
 ### Significant Changes
 
@@ -188,10 +194,8 @@ CRAN release: 2026-06-12
 ### Documentation
 
 - Update **SingleCellExperiment** and **scuttle** examples and tests to
-  use
-  [`scuttle::perFeatureQCMetrics()`](https://rdrr.io/pkg/scuttle/man/perFeatureQCMetrics.html)
-  instead of the deprecated
-  [`scuttle::perCellQCMetrics()`](https://rdrr.io/pkg/scuttle/man/perCellQCMetrics.html).
+  use `scuttle::perFeatureQCMetrics()` instead of the deprecated
+  `scuttle::perCellQCMetrics()`.
 
 ### Bug Fixes
 
