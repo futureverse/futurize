@@ -29,8 +29,8 @@ append_transpilers_for_terra <- function() {
         args = list(cores = "future")
       )
       transpiler <- function(expr, options = NULL) {
-        if (utils::packageVersion("terra") < "1.9.25") {
-          stop(sprintf("You are running terra %s, but futurization of 'terra' functions requires terra (>= 1.9-25)", utils::packageVersion("terra")))
+        if (get_namespace_version("terra") < "1.9.25") {
+          stop(sprintf("You are running terra %s, but futurization of 'terra' functions requires terra (>= 1.9-25)", get_namespace_version("terra")))
         }
         inner(expr, options = options)
       }

@@ -2,12 +2,11 @@
 .package[[".futurize"]] <- TRUE
 
 ## covr: skip=all
-#' @importFrom utils packageVersion
 .onLoad <- function(libname, pkgname) {
   ## R CMD build
   register_vignette_engine_during_build_only(pkgname)
   
-  .package[["version"]] <- packageVersion(pkgname)
+  .package[["version"]] <- get_namespace_version(pkgname)
 
   update_package_option("futurize.debug", mode = "logical")
   debug <- isDebugEnabled()

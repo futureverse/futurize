@@ -12,6 +12,5 @@ importFrom(utils,
   getS3method,
   globalVariables,
   packageName,
-  packageVersion,
   str
 )

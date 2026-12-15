@@ -15,7 +15,7 @@
 # })
 #
 append_transpilers_for_lme4 <- function() {
-  if (packageVersion("lme4") >= "2.0-6") {
+  if (get_namespace_version("lme4") >= "2.0-6") {
     transpilers <- make_package_transpilers("lme4", FUN = function(fcn, name) {
       if ("parallel" %in% names(formals(fcn))) {
         ## WORKAROUND: 'future.disposable' options override the future.*
