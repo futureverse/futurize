@@ -1,6 +1,9 @@
 # Version (development version)
 
- * ...
+## Bug Fixes
+
+ * Package tests no longer assume that the **listenv** package is
+   installed.
 
 
 # Version 1.2.0 [2026-11-23]

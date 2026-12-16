@@ -1,14 +1,10 @@
 #' @tags pkg-future.apply
 #' @tags future_by
-#' @tags listenv
 #' @tags sequential multisession multicore
 
 if (requireNamespace("future.apply", quietly = TRUE)) {
 
 library(futurize)
-
-
-library(listenv)
 
 all_equal_but_call <- function(target, current, ...) {
   attr(target, "call") <- NULL
