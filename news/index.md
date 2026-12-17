@@ -9,6 +9,11 @@
   `cfaList(model, dataList = dlist) |> futurize()`, and
   `lavPredict(fit, method = "EBM") |> futurize()`.
 
+- Add support for CRAN package **spdep**, e.g.
+  `localmoran_perm(x, lw, nsim = 999) |> futurize()`,
+  `moran.mc(x, lw, nsim = 999, return_boot = TRUE) |> futurize()`, and
+  `localmoran.exact(lm.obj, nb = nb) |> futurize()`.
+
 ### Bug Fixes
 
 - Package tests no longer assume that the **listenv** package is
@@ -54,8 +59,10 @@ CRAN release: 2026-11-23
   when using batch tuners. Asynchronous tuners are not supported,
   because they do not use futures.
 
-- Add support for new **GSVA** (\>= 2.7.25) functions `gsvaRowNorm()`,
-  `gsvaColRanks()`, and `gsvaColScores()`.
+- Add support for new **GSVA** (\>= 2.7.25) functions
+  [`gsvaRowNorm()`](https://rdrr.io/pkg/GSVA/man/gsvaRanks.html),
+  [`gsvaColRanks()`](https://rdrr.io/pkg/GSVA/man/gsvaRanks.html), and
+  [`gsvaColScores()`](https://rdrr.io/pkg/GSVA/man/gsvaRanks.html).
 
 ### Bug Fixes
 
@@ -204,8 +211,10 @@ CRAN release: 2026-06-12
 ### Documentation
 
 - Update **SingleCellExperiment** and **scuttle** examples and tests to
-  use `scuttle::perFeatureQCMetrics()` instead of the deprecated
-  `scuttle::perCellQCMetrics()`.
+  use
+  [`scuttle::perFeatureQCMetrics()`](https://rdrr.io/pkg/scuttle/man/perFeatureQCMetrics.html)
+  instead of the deprecated
+  [`scuttle::perCellQCMetrics()`](https://rdrr.io/pkg/scuttle/man/perCellQCMetrics.html).
 
 ### Bug Fixes
 
