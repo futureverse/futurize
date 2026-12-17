@@ -9,10 +9,10 @@
   `cfaList(model, dataList = dlist) |> futurize()`, and
   `lavPredict(fit, method = "EBM") |> futurize()`.
 
-- Add support for CRAN package **semTools**, e.g.
-  `permuteMeasEq(nPermute = 100, con = fit.metric, uncon = fit.config) |> futurize()`,
-  and (for **lavaan** (\>= 0.7-4.3505))
-  `parcelAllocation() |> futurize()`.
+- Add support for Bioconductor package **scran**, e.g.
+  `scoreMarkers(sce, groups = clusters) |> futurize()`,
+  `modelGeneVar(sce) |> futurize()`, and
+  `cyclone(sce, pairs = pairs) |> futurize()`.
 
 - Add support for CRAN package **spdep**, e.g.
   `localmoran_perm(x, lw, nsim = 999) |> futurize()`,

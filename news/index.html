@@ -59,7 +59,6 @@
     <li><a class="dropdown-item" href="../articles/futurize-81-riskRegression.html">Parallelize 'riskRegression' functions</a></li>
     <li><a class="dropdown-item" href="../articles/futurize-81-rugarch.html">Parallelize 'rugarch' functions</a></li>
     <li><a class="dropdown-item" href="../articles/futurize-81-sandwich.html">Parallelize 'sandwich' functions</a></li>
-    <li><a class="dropdown-item" href="../articles/futurize-81-semTools.html">Parallelize 'semTools' functions</a></li>
     <li><a class="dropdown-item" href="../articles/futurize-81-seriation.html">Parallelize 'seriation' functions</a></li>
     <li><a class="dropdown-item" href="../articles/futurize-81-shapr.html">Parallelize 'shapr' functions</a></li>
     <li><a class="dropdown-item" href="../articles/futurize-81-Sim.DiffProc.html">Parallelize 'Sim.DiffProc' functions</a></li>
@@ -84,6 +83,7 @@
     <li><a class="dropdown-item" href="../articles/futurize-81-GSVA.html">Parallelize 'GSVA' functions</a></li>
     <li><a class="dropdown-item" href="../articles/futurize-81-Rsamtools.html">Parallelize 'Rsamtools' functions</a></li>
     <li><a class="dropdown-item" href="../articles/futurize-81-scater.html">Parallelize 'scater' functions</a></li>
+    <li><a class="dropdown-item" href="../articles/futurize-81-scran.html">Parallelize 'scran' functions</a></li>
     <li><a class="dropdown-item" href="../articles/futurize-81-scuttle.html">Parallelize 'scuttle' functions</a></li>
     <li><a class="dropdown-item" href="../articles/futurize-81-SingleCellExperiment.html">Parallelize 'SingleCellExperiment' functions</a></li>
     <li><a class="dropdown-item" href="../articles/futurize-81-sva.html">Parallelize 'sva' functions</a></li>
@@ -139,7 +139,7 @@
 <div class="section level3">
 <h3 id="new-transpilers-development-version">New Transpilers<a class="anchor" aria-label="anchor" href="#new-transpilers-development-version"></a></h3>
 <ul><li><p>Add support for CRAN package <strong>lavaan</strong>, e.g. <code>bootstrapLavaan(fit, R = 100) |&gt; futurize()</code>, <code>cfaList(model, dataList = dlist) |&gt; futurize()</code>, and <code>lavPredict(fit, method = "EBM") |&gt; futurize()</code>.</p></li>
-<li><p>Add support for CRAN package <strong>semTools</strong>, e.g. <code>permuteMeasEq(nPermute = 100, con = fit.metric, uncon = fit.config) |&gt; futurize()</code>, and (for <strong>lavaan</strong> (&gt;= 0.7-4.3505)) <code>parcelAllocation() |&gt; futurize()</code>.</p></li>
+<li><p>Add support for Bioconductor package <strong>scran</strong>, e.g. <code>scoreMarkers(sce, groups = clusters) |&gt; futurize()</code>, <code>modelGeneVar(sce) |&gt; futurize()</code>, and <code>cyclone(sce, pairs = pairs) |&gt; futurize()</code>.</p></li>
 <li><p>Add support for CRAN package <strong>spdep</strong>, e.g. <code>localmoran_perm(x, lw, nsim = 999) |&gt; futurize()</code>, <code>moran.mc(x, lw, nsim = 999, return_boot = TRUE) |&gt; futurize()</code>, and <code>localmoran.exact(lm.obj, nb = nb) |&gt; futurize()</code>.</p></li>
 </ul></div>
 <div class="section level3">
