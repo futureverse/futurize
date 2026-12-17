@@ -152,6 +152,7 @@ parallelization.
 | **[shapr]**                | `explain()`, `explain_forecast()`                                            | -                  |
 | **[Sim.DiffProc]**         | `MCM.sde()`                                                                  | -                  |
 | **[SimDesign]**            | `runSimulation()`, `runArraySimulation()`                                    | -                  |
+| **[spdep]**                | `EBImoran.mc()`, `geary.mc()`, `lee.mc()`, `licd_multi()`, `local_joincount_uni()`, `localC_perm()`, `localG_perm()`, `localmoran_bv()`, `localmoran_perm()`, `localmoran.exact()`, `localmoran.exact.alt()`, `moran_bv()`, `moran.mc()`, `nbcosts()`, `normalized.moran.mc()`, `prunecost()`, `sp.mantel.mc()` | -                  |
 | **[stars]**                | `st_apply()`                                                                 | **[future.apply]** |
 | **[strucchange]**          | `breakpoints()` for 'formula'                                                | **[doFuture]**     |
 | **[SuperLearner]**         | `CV.SuperLearner()`                                                          | -                  |
@@ -223,6 +224,8 @@ res <- Sim.DiffProc::MCM.sde(model, statistic = stat, R = 100) |> futurize()
 
 res <- SimDesign::runSimulation(Design, replications = 1000,
   generate = Generate, analyse = Analyse, summarise = Summarise) |> futurize()
+
+res <- spdep::localmoran_perm(COL.OLD$CRIME, lw, nsim = 999) |> futurize()
 
 s <- stars::st_as_stars(matrix(1:20, nrow = 5, ncol = 4))
 res <- stars::st_apply(s, MARGIN = 1, FUN = mean) |> futurize()
@@ -352,6 +355,7 @@ install.packages("futurize", repos = c("https://futureverse-devel.r-universe.dev
 [shapr]: https://cran.r-project.org/package=shapr
 [Sim.DiffProc]: https://cran.r-project.org/package=Sim.DiffProc
 [SimDesign]: https://cran.r-project.org/package=SimDesign
+[spdep]: https://cran.r-project.org/package=spdep
 [stars]: https://cran.r-project.org/package=stars
 [strucchange]: https://cran.r-project.org/package=strucchange
 [terra]: https://cran.r-project.org/package=terra
