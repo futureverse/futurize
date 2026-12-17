@@ -134,7 +134,7 @@ parallelization.
 | **[glmmTMB]**              | `profile()` for 'glmmTMB'                                                    | -                  |
 | **[glmnet]**               | `cv.glmnet()`                                                                | **[doFuture]**     |
 | **[kernelshap]**           | `kernelshap()`, `permshap()`                                                 | **[doFuture]**     |
-| **[lavaan]**               | `bootstrapLavaan()`, `cfaList()`, `lavaanList()`, `lavBootstrap()`, `lavPredict()`, `lavSimulate()`, `semList()` | -                  |
+| **[lavaan]**               | `bootstrapLavaan()`, `cfa()`, `cfaList()`, `growth()`, `lavaan()`, `lavaanList()`, `lavBootstrap()`, `lavPredict()`, `lavSimulate()`, `sem()`, `semList()` | -                  |
 | **[lme4]**                 | `allFit()`, `bootMer()`, `influence()` and `profile()` for 'merMod'          | -                  |
 | **[metafor]**              | `profile()`, `rstudent()`, `cooks.distance()`, `dfbetas()` for 'rma'         | -                  |
 | **[mgcv]**                 | `bam()`, `predict()` for 'bam'                                               | -                  |

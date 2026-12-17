@@ -10,14 +10,22 @@ append_transpilers_for_lavaan <- function() {
     stop(sprintf("You are running R %s, but futurization of 'lavaan' functions requires R (>= 4.4.0)", getRversion()))
   }
 
-  ## NOTE: cfa(), sem(), growth(), and lavaan() are not yet supported due to a bug.
+  ## cfa(), sem(), growth(), and lavaan() accept parallel/ncpus/cl via '...'
+  ## (e.g. when se = "bootstrap"), which requires lavaan (>= 0.7-4.3505).
   ## See https://github.com/yrosseel/lavaan/issues/666
+  fitting_fcns <- if (get_namespace_version("lavaan") >= "0.7-4.3505") {
+    c("cfa", "growth", "lavaan", "sem")
+  } else {
+    character(0L)
+  }
+
   transpilers <- make_package_transpilers("lavaan", FUN = function(fcn, name) {
     fmls <- names(formals(fcn))
-    if (all(c("parallel", "ncpus", "cl") %in% fmls)) {
+    is_fitting <- (name %in% fitting_fcns)
+    if (is_fitting || all(c("parallel", "ncpus", "cl") %in% fmls)) {
       transpiler <- make_futurize_for_makeClusterFuture(
         defaults = list(
-          seed = ("iseed" %in% fmls),
+          seed = (is_fitting || "iseed" %in% fmls),
           packages = "lavaan",
           label = sprintf("fz:lavaan::%s", name)
         ),

@@ -153,5 +153,54 @@ stopifnot(
 
 message("lavPredict() ... done")
 
+## -------------------------------------------------------------------
+## cfa(), sem(), growth(), lavaan() with se = "bootstrap"
+## Requires lavaan (>= 0.7-4.3505)
+## See https://github.com/yrosseel/lavaan/issues/666
+## -------------------------------------------------------------------
+if (package_version(getNamespaceVersion("lavaan")) >= "0.7-4.3505") {
+  stopifnot(all(c("cfa", "growth", "lavaan", "sem") %in% fcns))
+
+  message("cfa(se = 'bootstrap') ...")
+  set.seed(42)
+  fit_b_truth <- cfa(HS.model, data = HolzingerSwineford1939,
+                     se = "bootstrap", bootstrap = 6L)
+  set.seed(42)
+  fit_b <- cfa(HS.model, data = HolzingerSwineford1939,
+               se = "bootstrap", bootstrap = 6L) |> futurize_and_verify()
+  stopifnot(
+    identical(class(fit_b), class(fit_b_truth)),
+    all.equal(coef(fit_b), coef(fit_b_truth))
+  )
+  message("cfa(se = 'bootstrap') ... done")
+
+  message("sem(se = 'bootstrap') ...")
+  set.seed(42)
+  sem_b <- sem(HS.model, data = HolzingerSwineford1939,
+               se = "bootstrap", bootstrap = 6L) |> futurize_and_verify()
+  stopifnot(identical(class(sem_b), class(fit_b_truth)))
+  message("sem(se = 'bootstrap') ... done")
+
+  message("growth(se = 'bootstrap') ...")
+  growth.model <- " i =~ 1*t1 + 1*t2 + 1*t3 + 1*t4
+                    s =~ 0*t1 + 1*t2 + 2*t3 + 3*t4 "
+  set.seed(42)
+  gr_b <- growth(growth.model, data = Demo.growth,
+                 se = "bootstrap", bootstrap = 6L) |> futurize_and_verify()
+  stopifnot(identical(class(gr_b), class(fit_b_truth)))
+  message("growth(se = 'bootstrap') ... done")
+
+  message("lavaan(se = 'bootstrap') ...")
+  set.seed(42)
+  lav_b <- lavaan(HS.model, data = HolzingerSwineford1939,
+                  auto.var = TRUE, auto.fix.first = TRUE,
+                  auto.cov.lv.x = TRUE,
+                  se = "bootstrap", bootstrap = 6L) |> futurize_and_verify()
+  stopifnot(identical(class(lav_b), class(fit_b_truth)))
+  message("lavaan(se = 'bootstrap') ... done")
+} else {
+  stopifnot(!any(c("cfa", "growth", "lavaan", "sem") %in% fcns))
+}
+
 plan(sequential)
 } ## if (requireNamespace("lavaan") && getRversion() >= "4.4.0")

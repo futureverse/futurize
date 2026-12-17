@@ -118,11 +118,15 @@ fit_list <- cfaList(HS.model, dataList = dlist) |> futurize()
 The following **lavaan** functions are supported by `futurize()`:
 
 * `bootstrapLavaan()` with `rng = TRUE` as the default
+* `cfa()` (e.g. with `se = "bootstrap"`) with `rng = TRUE` as the default [requires **lavaan** (>= 0.7-4.3505)]
 * `cfaList()` with `rng = TRUE` as the default
+* `growth()` (e.g. with `se = "bootstrap"`) with `rng = TRUE` as the default [requires **lavaan** (>= 0.7-4.3505)]
+* `lavaan()` (e.g. with `se = "bootstrap"`) with `rng = TRUE` as the default [requires **lavaan** (>= 0.7-4.3505)]
 * `lavaanList()` with `rng = TRUE` as the default
 * `lavBootstrap()` with `rng = TRUE` as the default
 * `lavPredict()`
 * `lavSimulate()` with `rng = TRUE` as the default
+* `sem()` (e.g. with `se = "bootstrap"`) with `rng = TRUE` as the default [requires **lavaan** (>= 0.7-4.3505)]
 * `semList()` with `rng = TRUE` as the default
 
 [lavaan]: https://cran.r-project.org/package=lavaan
