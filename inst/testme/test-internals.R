@@ -69,3 +69,35 @@ res <- tryCatch(
   error = identity
 )
 stopifnot(inherits(res, "error"))
+
+
+# --------------------------------------------------------------------
+# make_futurize_for_*() eagerly force defaults and args in for-loops
+# --------------------------------------------------------------------
+message("make_futurize_for_*() eager evaluation in for-loops")
+for (maker_name in c(
+  "make_futurize_for_doFuture",
+  "make_futurize_for_makeClusterFuture",
+  "make_futurize_for_future.apply"
+)) {
+  maker <- get(maker_name, envir = asNamespace("futurize"))
+  transpilers <- list()
+  for (nm in c("first", "second")) {
+    a <- list(tag = nm)
+    d <- if (maker_name == "make_futurize_for_future.apply") {
+      list(future.label = sprintf("fz:pkg::%s", nm))
+    } else {
+      list(label = sprintf("fz:pkg::%s", nm))
+    }
+    transpilers[[nm]] <- maker(defaults = d, args = a)
+  }
+  opts <- futurize_options()
+  expr1 <- deparse1(transpilers[["first"]](quote(foo(1)), options = opts))
+  expr2 <- deparse1(transpilers[["second"]](quote(foo(1)), options = opts))
+  stopifnot(
+    grepl('tag = "first"', expr1, fixed = TRUE),
+    grepl("fz:pkg::first", expr1, fixed = TRUE),
+    grepl('tag = "second"', expr2, fixed = TRUE),
+    grepl("fz:pkg::second", expr2, fixed = TRUE)
+  )
+}
