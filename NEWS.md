@@ -1,5 +1,12 @@
 # Version (development version)
 
+## New Transpilers
+
+ * Add support for CRAN package **lavaan**, e.g.
+   `bootstrapLavaan(fit, R = 100) |> futurize()`,
+   `cfaList(model, dataList = dlist) |> futurize()`, and
+   `lavPredict(fit, method = "EBM") |> futurize()`.
+
 ## Bug Fixes
 
  * Package tests no longer assume that the **listenv** package is

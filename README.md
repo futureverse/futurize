@@ -134,6 +134,7 @@ parallelization.
 | **[glmmTMB]**              | `profile()` for 'glmmTMB'                                                    | -                  |
 | **[glmnet]**               | `cv.glmnet()`                                                                | **[doFuture]**     |
 | **[kernelshap]**           | `kernelshap()`, `permshap()`                                                 | **[doFuture]**     |
+| **[lavaan]**               | `bootstrapLavaan()`, `cfaList()`, `lavaanList()`, `lavBootstrap()`, `lavPredict()`, `lavSimulate()`, `semList()` | -                  |
 | **[lme4]**                 | `allFit()`, `bootMer()`, `influence()` and `profile()` for 'merMod'          | -                  |
 | **[metafor]**              | `profile()`, `rstudent()`, `cooks.distance()`, `dfbetas()` for 'rma'         | -                  |
 | **[mgcv]**                 | `bam()`, `predict()` for 'bam'                                               | -                  |
@@ -182,6 +183,8 @@ cv <- gamlss::gamlssCV(y ~ pb(x), data = abdom, K.fold = 10) |> futurize()
 cv <- glmnet::cv.glmnet(x, y) |> futurize()
 
 ks <- kernelshap::kernelshap(model, X = x_explain, bg_X = bg_X) |> futurize()
+
+b <- lavaan::bootstrapLavaan(fit, R = 100) |> futurize()
 
 m <- lme4::allFit(models) |> futurize()
 
@@ -324,6 +327,7 @@ install.packages("futurize", repos = c("https://futureverse-devel.r-universe.dev
 [GenomicAlignments]: https://bioconductor.org/packages/GenomicAlignments/
 [GSVA]: https://bioconductor.org/packages/GSVA/
 [kernelshap]: https://cran.r-project.org/package=kernelshap
+[lavaan]: https://cran.r-project.org/package=lavaan
 [lme4]: https://cran.r-project.org/package=lme4
 [metafor]: https://cran.r-project.org/package=metafor
 [mgcv]: https://cran.r-project.org/package=mgcv

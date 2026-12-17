@@ -30,6 +30,7 @@ register_all_transpilers <- function() {
   transpilers_for_package("futurize::add-on", package = "glmnet",         append_transpilers_for_glmnet)
   transpilers_for_package("futurize::add-on", package = "kernelshap",     append_transpilers_for_kernelshap)
   transpilers_for_package("futurize::add-on", package = "glmmTMB",        append_transpilers_for_glmmTMB)
+  transpilers_for_package("futurize::add-on", package = "lavaan",         append_transpilers_for_lavaan)
   transpilers_for_package("futurize::add-on", package = "lme4",           append_transpilers_for_lme4)
   transpilers_for_package("futurize::add-on", package = "metafor",        append_transpilers_for_metafor)
   transpilers_for_package("futurize::add-on", package = "mlr3",           append_transpilers_for_mlr3)
