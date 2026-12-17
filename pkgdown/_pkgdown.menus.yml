@@ -74,6 +74,8 @@ articles-cran:
     href: articles/futurize-81-Sim.DiffProc.html
   - text: Parallelize 'SimDesign' functions
     href: articles/futurize-81-SimDesign.html
+  - text: Parallelize 'spdep' functions
+    href: articles/futurize-81-spdep.html
   - text: Parallelize 'stars' functions
     href: articles/futurize-81-stars.html
   - text: Parallelize 'strucchange' functions
