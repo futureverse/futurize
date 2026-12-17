@@ -146,6 +146,7 @@ parallelization.
 | **[riskRegression](https://cran.r-project.org/package=riskRegression)** | `Score()` for ‘list’ | **[doFuture](https://doFuture.futureverse.org)** |
 | **[rugarch](https://cran.r-project.org/package=rugarch)** | `arfimacv()`, `arfimadistribution()`, `arfimaroll()`, `autoarfima()`, `multifilter()`, `multifit()`, `multiforecast()`, `ugarchboot()`, `ugarchdistribution()`, `ugarchroll()` | \- |
 | **[sandwich](https://cran.r-project.org/package=sandwich)** | `vcovBS()`, `vcovJK()` | **[future.apply](https://future.apply.futureverse.org)** |
+| **[semTools](https://cran.r-project.org/package=semTools)** | `parcelAllocation()`, `permuteMeasEq()` | \- |
 | **[seriation](https://cran.r-project.org/package=seriation)** | `seriate_best()`, `seriate_rep()` | **[doFuture](https://doFuture.futureverse.org)** |
 | **[shapr](https://cran.r-project.org/package=shapr)** | `explain()`, `explain_forecast()` | \- |
 | **[Sim.DiffProc](https://cran.r-project.org/package=Sim.DiffProc)** | `MCM.sde()` | \- |
@@ -217,6 +218,7 @@ Here are some examples:
 \
 `result`` ``<-`` ``shapr``::`[`explain`](https://norskregnesentral.github.io/shapr/reference/explain.html)`(``model``, ``x_explain``, ``x_train``, approach ``=`` ``"empirical"``, phi0 ``=`` ``phi0``)`` ``|>`` `[`futurize`](https://futurize.futureverse.org/reference/futurize.md)`(``)`\
 \
+`p`` ``<-`` ``semTools``::`[`permuteMeasEq`](https://rdrr.io/pkg/semTools/man/permuteMeasEq.html)`(``nPermute ``=`` ``100``, con ``=`` ``fit.metric``, uncon ``=`` ``fit.config``)`` ``|>`` `[`futurize`](https://futurize.futureverse.org/reference/futurize.md)`(``)`\
 \
 `o`` ``<-`` ``seriation``::`[`seriate_best`](https://michael.hahsler.net/seriation/reference/seriate_best.html)`(``d_supreme``)`` ``|>`` `[`futurize`](https://futurize.futureverse.org/reference/futurize.md)`(``)`\
 \
