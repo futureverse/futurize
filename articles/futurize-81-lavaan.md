@@ -115,8 +115,17 @@ The following **lavaan** functions are supported by
 
 - [`bootstrapLavaan()`](https://rdrr.io/pkg/lavaan/man/bootstrap.html)
   with `rng = TRUE` as the default
+- [`cfa()`](https://rdrr.io/pkg/lavaan/man/cfa.html) (e.g. with
+  `se = "bootstrap"`) with `rng = TRUE` as the default \[requires
+  **lavaan** (\>= 0.7-4.3505)\]
 - [`cfaList()`](https://rdrr.io/pkg/lavaan/man/lavaanList.html) with
   `rng = TRUE` as the default
+- [`growth()`](https://rdrr.io/pkg/lavaan/man/growth.html) (e.g. with
+  `se = "bootstrap"`) with `rng = TRUE` as the default \[requires
+  **lavaan** (\>= 0.7-4.3505)\]
+- [`lavaan()`](https://rdrr.io/pkg/lavaan/man/lavaan.html) (e.g. with
+  `se = "bootstrap"`) with `rng = TRUE` as the default \[requires
+  **lavaan** (\>= 0.7-4.3505)\]
 - [`lavaanList()`](https://rdrr.io/pkg/lavaan/man/lavaanList.html) with
   `rng = TRUE` as the default
 - [`lavBootstrap()`](https://rdrr.io/pkg/lavaan/man/bootstrap.html) with
@@ -124,5 +133,8 @@ The following **lavaan** functions are supported by
 - [`lavPredict()`](https://rdrr.io/pkg/lavaan/man/lavPredict.html)
 - [`lavSimulate()`](https://rdrr.io/pkg/lavaan/man/lavSimulate.html)
   with `rng = TRUE` as the default
+- [`sem()`](https://rdrr.io/pkg/lavaan/man/sem.html) (e.g. with
+  `se = "bootstrap"`) with `rng = TRUE` as the default \[requires
+  **lavaan** (\>= 0.7-4.3505)\]
 - [`semList()`](https://rdrr.io/pkg/lavaan/man/lavaanList.html) with
   `rng = TRUE` as the default

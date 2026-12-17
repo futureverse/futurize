@@ -88,8 +88,6 @@
   functions](https://futurize.futureverse.org/articles/futurize-81-SimDesign.md):
 - [Parallelize 'SingleCellExperiment'
   functions](https://futurize.futureverse.org/articles/futurize-81-SingleCellExperiment.md):
-- [Parallelize 'spdep'
-  functions](https://futurize.futureverse.org/articles/futurize-81-spdep.md):
 - [Parallelize 'stars'
   functions](https://futurize.futureverse.org/articles/futurize-81-stars.md):
 - [Parallelize 'strucchange'

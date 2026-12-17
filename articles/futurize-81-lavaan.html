@@ -87,7 +87,6 @@
     <li><a class="dropdown-item" href="../articles/futurize-81-shapr.html">Parallelize 'shapr' functions</a></li>
     <li><a class="dropdown-item" href="../articles/futurize-81-Sim.DiffProc.html">Parallelize 'Sim.DiffProc' functions</a></li>
     <li><a class="dropdown-item" href="../articles/futurize-81-SimDesign.html">Parallelize 'SimDesign' functions</a></li>
-    <li><a class="dropdown-item" href="../articles/futurize-81-spdep.html">Parallelize 'spdep' functions</a></li>
     <li><a class="dropdown-item" href="../articles/futurize-81-stars.html">Parallelize 'stars' functions</a></li>
     <li><a class="dropdown-item" href="../articles/futurize-81-strucchange.html">Parallelize 'strucchange' functions</a></li>
     <li><a class="dropdown-item" href="../articles/futurize-81-SuperLearner.html">Parallelize 'SuperLearner' functions</a></li>
@@ -290,8 +289,20 @@ datasets (for example, multiply imputed datasets):</p>
 <code><a href="https://rdrr.io/pkg/lavaan/man/bootstrap.html" class="external-link">bootstrapLavaan()</a></code> with <code>rng = TRUE</code> as the
 default</li>
 <li>
+<code><a href="https://rdrr.io/pkg/lavaan/man/cfa.html" class="external-link">cfa()</a></code> (e.g. with <code>se = "bootstrap"</code>) with
+<code>rng = TRUE</code> as the default [requires <strong>lavaan</strong>
+(&gt;= 0.7-4.3505)]</li>
+<li>
 <code><a href="https://rdrr.io/pkg/lavaan/man/lavaanList.html" class="external-link">cfaList()</a></code> with <code>rng = TRUE</code> as the
 default</li>
+<li>
+<code><a href="https://rdrr.io/pkg/lavaan/man/growth.html" class="external-link">growth()</a></code> (e.g. with <code>se = "bootstrap"</code>) with
+<code>rng = TRUE</code> as the default [requires <strong>lavaan</strong>
+(&gt;= 0.7-4.3505)]</li>
+<li>
+<code><a href="https://rdrr.io/pkg/lavaan/man/lavaan.html" class="external-link">lavaan()</a></code> (e.g. with <code>se = "bootstrap"</code>) with
+<code>rng = TRUE</code> as the default [requires <strong>lavaan</strong>
+(&gt;= 0.7-4.3505)]</li>
 <li>
 <code><a href="https://rdrr.io/pkg/lavaan/man/lavaanList.html" class="external-link">lavaanList()</a></code> with <code>rng = TRUE</code> as the
 default</li>
@@ -302,6 +313,10 @@ default</li>
 <li>
 <code><a href="https://rdrr.io/pkg/lavaan/man/lavSimulate.html" class="external-link">lavSimulate()</a></code> with <code>rng = TRUE</code> as the
 default</li>
+<li>
+<code><a href="https://rdrr.io/pkg/lavaan/man/sem.html" class="external-link">sem()</a></code> (e.g. with <code>se = "bootstrap"</code>) with
+<code>rng = TRUE</code> as the default [requires <strong>lavaan</strong>
+(&gt;= 0.7-4.3505)]</li>
 <li>
 <code><a href="https://rdrr.io/pkg/lavaan/man/lavaanList.html" class="external-link">semList()</a></code> with <code>rng = TRUE</code> as the
 default</li>
