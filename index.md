@@ -132,6 +132,7 @@ parallelization.
 | **[glmmTMB](https://cran.r-project.org/package=glmmTMB)** | [`profile()`](https://rdrr.io/r/stats/profile.html) for ‘glmmTMB’ | \- |
 | **[glmnet](https://cran.r-project.org/package=glmnet)** | `cv.glmnet()` | **[doFuture](https://doFuture.futureverse.org)** |
 | **[kernelshap](https://cran.r-project.org/package=kernelshap)** | `kernelshap()`, `permshap()` | **[doFuture](https://doFuture.futureverse.org)** |
+| **[lavaan](https://cran.r-project.org/package=lavaan)** | `bootstrapLavaan()`, `cfaList()`, `lavaanList()`, `lavBootstrap()`, `lavPredict()`, `lavSimulate()`, `semList()` | \- |
 | **[lme4](https://cran.r-project.org/package=lme4)** | `allFit()`, `bootMer()`, [`influence()`](https://rdrr.io/r/stats/lm.influence.html) and [`profile()`](https://rdrr.io/r/stats/profile.html) for ‘merMod’ | \- |
 | **[metafor](https://cran.r-project.org/package=metafor)** | [`profile()`](https://rdrr.io/r/stats/profile.html), [`rstudent()`](https://rdrr.io/r/stats/influence.measures.html), [`cooks.distance()`](https://rdrr.io/r/stats/influence.measures.html), [`dfbetas()`](https://rdrr.io/r/stats/influence.measures.html) for ‘rma’ | \- |
 | **[mgcv](https://cran.r-project.org/package=mgcv)** | `bam()`, [`predict()`](https://rdrr.io/r/stats/predict.html) for ‘bam’ | \- |
@@ -182,6 +183,8 @@ Here are some examples:
 `cv`` ``<-`` ``glmnet``::`[`cv.glmnet`](https://glmnet.stanford.edu/reference/cv.glmnet.html)`(``x``, ``y``)`` ``|>`` `[`futurize`](https://futurize.futureverse.org/reference/futurize.md)`(``)`\
 \
 `ks`` ``<-`` ``kernelshap``::`[`kernelshap`](https://rdrr.io/pkg/kernelshap/man/kernelshap.html)`(``model``, X ``=`` ``x_explain``, bg_X ``=`` ``bg_X``)`` ``|>`` `[`futurize`](https://futurize.futureverse.org/reference/futurize.md)`(``)`\
+\
+`b`` ``<-`` ``lavaan``::`[`bootstrapLavaan`](https://rdrr.io/pkg/lavaan/man/bootstrap.html)`(``fit``, R ``=`` ``100``)`` ``|>`` `[`futurize`](https://futurize.futureverse.org/reference/futurize.md)`(``)`\
 \
 `m`` ``<-`` ``lme4``::`[`allFit`](https://rdrr.io/pkg/lme4/man/allFit.html)`(``models``)`` ``|>`` `[`futurize`](https://futurize.futureverse.org/reference/futurize.md)`(``)`\
 \
