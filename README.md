@@ -152,7 +152,7 @@ parallelization.
 | **[shapr]**                | `explain()`, `explain_forecast()`                                            | -                  |
 | **[Sim.DiffProc]**         | `MCM.sde()`                                                                  | -                  |
 | **[SimDesign]**            | `runSimulation()`, `runArraySimulation()`                                    | -                  |
-| **[spdep]**                | `EBImoran.mc()`, `geary.mc()`, `lee.mc()`, `licd_multi()`, `local_joincount_uni()`, `localC_perm()`, `localG_perm()`, `localmoran_bv()`, `localmoran_perm()`, `localmoran.exact()`, `localmoran.exact.alt()`, `moran_bv()`, `moran.mc()`, `nbcosts()`, `normalized.moran.mc()`, `prunecost()`, `sp.mantel.mc()` | -                  |
+| **[spdep]**                | `EBImoran.mc()`, `geary.mc()`, `lee.mc()`, `licd_multi()`, `local_joincount_uni()`, `localC_perm()`, `localG_perm()`, `localmoran_bv()`, `localmoran_perm()`, `localmoran.exact()`, `localmoran.exact.alt()`, `localmoran.sad()`, `LOSH.mc()`, `moran_bv()`, `moran.mc()`, `nbcosts()`, `normalized.moran.mc()`, `prunecost()`, `sp.mantel.mc()` | -                  |
 | **[stars]**                | `st_apply()`                                                                 | **[future.apply]** |
 | **[strucchange]**          | `breakpoints()` for 'formula'                                                | **[doFuture]**     |
 | **[SuperLearner]**         | `CV.SuperLearner()`                                                          | -                  |

@@ -39,6 +39,15 @@ append_transpilers_for_spdep <- function() {
     })
   )
 
+  ## localmoran.sad() and LOSH.mc() require spdep (>= 1.4-4)
+  ## - localmoran.sad() had a bug in R/mtlocalmoran.R that called
+  ##   assign("m", , envir = env) (missing 'value') when parallel == "snow".
+  ##   See https://github.com/r-spatial/spdep/issues/189
+  ## - LOSH.mc() ignored get.ClusterOption() and hardcoded
+  ##   parallel::makeCluster().
+  ##   See https://github.com/r-spatial/spdep/pull/190
+  has_fixes <- (get_namespace_version("spdep") >= "1.4-4")
+
   ## Functions using RNG (boot::boot() or spdep:::run_perm())
   rng_fcns <- c(
     "EBImoran.mc",
@@ -55,20 +64,16 @@ append_transpilers_for_spdep <- function() {
     "normalized.moran.mc",
     "sp.mantel.mc"
   )
+  if (has_fixes) rng_fcns <- c(rng_fcns, "LOSH.mc")
 
   ## Deterministic functions (clusterApply() / parLapply())
-  ## NOTE:
-  ## - LOSH.mc() is excluded because it ignores get.ClusterOption() and
-  ##   hardcodes parallel::makeCluster(get.coresOption()).
-  ## - localmoran.sad() is excluded because of an upstream bug in
-  ##   spdep (<= 1.4-3) where R/mtlocalmoran.R calls
-  ##   assign("m", , envir = env) (missing 'value') when parallel == "snow".
   det_fcns <- c(
     "localmoran.exact",
     "localmoran.exact.alt",
     "nbcosts",
     "prunecost"
   )
+  if (has_fixes) det_fcns <- c(det_fcns, "localmoran.sad")
 
   supported <- c(rng_fcns, det_fcns)
 

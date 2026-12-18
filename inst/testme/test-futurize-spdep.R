@@ -161,6 +161,41 @@ pc_res <- prunecost(mst_big[, 1:2], dat_big) |> futurize_and_verify()
 stopifnot(identical(class(pc_res), class(pc_truth)), all.equal(pc_res, pc_truth))
 message("nbcosts() and prunecost() ... done")
 
+## -------------------------------------------------------------------
+## localmoran.sad(): requires spdep (>= 1.4-4)
+## See https://github.com/r-spatial/spdep/issues/189
+## -------------------------------------------------------------------
+spdep_version <- package_version(getNamespaceVersion("spdep"))
+if (spdep_version >= "1.4-4") {
+  stopifnot("localmoran.sad" %in% fcns)
+
+  message("localmoran.sad() ...")
+  lms_truth <- localmoran.sad(lm.obj, nb = COL.nb)
+  lms_res <- localmoran.sad(lm.obj, nb = COL.nb) |> futurize_and_verify()
+  stopifnot(identical(class(lms_res), class(lms_truth)), all.equal(lms_res, lms_truth))
+  message("localmoran.sad() ... done")
+} else {
+  stopifnot(!"localmoran.sad" %in% fcns)
+}
+
+## -------------------------------------------------------------------
+## LOSH.mc(): requires spdep (>= 1.4-4)
+## See https://github.com/r-spatial/spdep/pull/190
+## -------------------------------------------------------------------
+if (spdep_version >= "1.4-4") {
+  stopifnot("LOSH.mc" %in% fcns)
+
+  message("LOSH.mc() ...")
+  set.seed(42)
+  losh_truth <- LOSH.mc(x, lw, nsim = 19)
+  set.seed(42)
+  losh <- LOSH.mc(x, lw, nsim = 19) |> futurize_and_verify()
+  stopifnot(identical(class(losh), class(losh_truth)), all.equal(losh[, "Hi"], losh_truth[, "Hi"]))
+  message("LOSH.mc() ... done")
+} else {
+  stopifnot(!"LOSH.mc" %in% fcns)
+}
+
 ## Verify spdep global options were properly restored
 stopifnot(is.null(spdep::get.ClusterOption()))
 stopifnot(is.null(spdep::get.coresOption()))

@@ -121,6 +121,8 @@ The following **spdep** functions are supported by `futurize()`:
 * `localmoran_perm()` with `rng = TRUE` as the default
 * `localmoran.exact()`
 * `localmoran.exact.alt()`
+* `localmoran.sad()` [requires **spdep** (>= 1.4-4)]
+* `LOSH.mc()` with `rng = TRUE` as the default [requires **spdep** (>= 1.4-4)]
 * `moran_bv()` with `rng = TRUE` as the default
 * `moran.mc()` (when `return_boot = TRUE`) with `rng = TRUE` as the default
 * `nbcosts()` (when `length(nb) >= 300`)
