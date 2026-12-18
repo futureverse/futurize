@@ -150,7 +150,7 @@ parallelization.
 | **[shapr](https://cran.r-project.org/package=shapr)** | `explain()`, `explain_forecast()` | \- |
 | **[Sim.DiffProc](https://cran.r-project.org/package=Sim.DiffProc)** | `MCM.sde()` | \- |
 | **[SimDesign](https://cran.r-project.org/package=SimDesign)** | `runSimulation()`, `runArraySimulation()` | \- |
-| **[spdep](https://cran.r-project.org/package=spdep)** | `EBImoran.mc()`, `geary.mc()`, `lee.mc()`, `licd_multi()`, `local_joincount_uni()`, `localC_perm()`, `localG_perm()`, `localmoran_bv()`, `localmoran_perm()`, `localmoran.exact()`, `localmoran.exact.alt()`, `moran_bv()`, `moran.mc()`, `nbcosts()`, `normalized.moran.mc()`, `prunecost()`, `sp.mantel.mc()` | \- |
+| **[spdep](https://cran.r-project.org/package=spdep)** | `EBImoran.mc()`, `geary.mc()`, `lee.mc()`, `licd_multi()`, `local_joincount_uni()`, `localC_perm()`, `localG_perm()`, `localmoran_bv()`, `localmoran_perm()`, `localmoran.exact()`, `localmoran.exact.alt()`, `localmoran.sad()`, `LOSH.mc()`, `moran_bv()`, `moran.mc()`, `nbcosts()`, `normalized.moran.mc()`, `prunecost()`, `sp.mantel.mc()` | \- |
 | **[stars](https://cran.r-project.org/package=stars)** | `st_apply()` | **[future.apply](https://future.apply.futureverse.org)** |
 | **[strucchange](https://cran.r-project.org/package=strucchange)** | `breakpoints()` for ‘formula’ | **[doFuture](https://doFuture.futureverse.org)** |
 | **[SuperLearner](https://cran.r-project.org/package=SuperLearner)** | `CV.SuperLearner()` | \- |
@@ -206,7 +206,7 @@ Here are some examples:
 \
 `fit`` ``<-`` ``pvclust``::`[`pvclust`](https://rdrr.io/pkg/pvclust/man/pvclust.html)`(``mtcars``, nboot ``=`` ``1000``)`` ``|>`` `[`futurize`](https://futurize.futureverse.org/reference/futurize.md)`(``)`\
 \
-`v`` ``<-`` ``sandwich``::`[`vcovBS`](https://zeileis.codeberg.page/sandwich/reference/vcovBS.html)`(``fm``)`` ``|>`` `[`futurize`](https://futurize.futureverse.org/reference/futurize.md)`(``)`\
+`v`` ``<-`` ``sandwich``::`[`vcovBS`](https://rdrr.io/pkg/sandwich/man/vcovBS.html)`(``fm``)`` ``|>`` `[`futurize`](https://futurize.futureverse.org/reference/futurize.md)`(``)`\
 \
 `sc`` ``<-`` ``riskRegression``::`[`Score`](https://rdrr.io/pkg/riskRegression/man/Score.html)`(`[`list`](https://rdrr.io/r/base/list.html)`(``"CSC"`` ``=`` ``fit``)``, data ``=`` ``d``,`\
 `  formula ``=`` ``Hist``(``time``, ``event``)`` ``~`` ``1``, times ``=`` ``5``, B ``=`` ``100``,`\

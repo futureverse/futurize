@@ -130,6 +130,10 @@ The following **spdep** functions are supported by
   with `rng = TRUE` as the default
 - [`localmoran.exact()`](https://r-spatial.github.io/spdep/reference/localmoran.exact.html)
 - [`localmoran.exact.alt()`](https://r-spatial.github.io/spdep/reference/localmoran.exact.html)
+- [`localmoran.sad()`](https://r-spatial.github.io/spdep/reference/localmoran.sad.html)
+  \[requires **spdep** (\>= 1.4-4)\]
+- [`LOSH.mc()`](https://r-spatial.github.io/spdep/reference/LOSH.mc.html)
+  with `rng = TRUE` as the default \[requires **spdep** (\>= 1.4-4)\]
 - [`moran_bv()`](https://r-spatial.github.io/spdep/reference/moran_bv.html)
   with `rng = TRUE` as the default
 - [`moran.mc()`](https://r-spatial.github.io/spdep/reference/moran.mc.html)
