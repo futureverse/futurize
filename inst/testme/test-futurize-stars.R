@@ -1,7 +1,6 @@
 #' @tags pkg-stars
 if (requireNamespace("stars")) {
   library(futurize)
-  library(stars)
   fcns <- tryCatch({
     futurize::futurize_supported_functions("stars")
   }, error = identity)
@@ -12,7 +11,7 @@ if (requireNamespace("stars")) {
 
   ## Create a small stars object for testing
   m <- matrix(1:20, nrow = 5, ncol = 4)
-  s <- st_as_stars(m)
+  s <- stars::st_as_stars(m)
 
   ## -------------------------------------------------------
   ## st_apply()
@@ -20,17 +19,18 @@ if (requireNamespace("stars")) {
   result_truth <- stars::st_apply(s, MARGIN = 1, FUN = mean)
   print(result_truth)
 
-  ## Futurized via st_apply()
+  ## Futurized via stars::st_apply() without attaching 'stars'
+  stopifnot(!"package:stars" %in% search())
+  result2 <- stars::st_apply(s, MARGIN = 1, FUN = mean) |> futurize_and_verify()
+  print(result2)
+  stopifnot(all.equal(result2, result_truth))
+
+  ## Futurized via st_apply() with 'stars' attached
+  library(stars)
   result <- st_apply(s, MARGIN = 1, FUN = mean) |> futurize_and_verify()
   print(result)
 
   stopifnot(all.equal(result, result_truth))
-
-  ## Futurized via stars::st_apply()
-  result2 <- stars::st_apply(s, MARGIN = 1, FUN = mean) |> futurize_and_verify()
-  print(result2)
-
-  stopifnot(all.equal(result2, result_truth))
 
   ## Assert that future.globals.maxSize is restored
   oopts <- getOption("future.globals.maxSize")

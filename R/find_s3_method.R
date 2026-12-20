@@ -64,11 +64,25 @@ find_s3_method <- function(fcn, fcn_name, call, envir, what = "transpile", debug
   ## Example: class(lmerMod_obj) = "lmerMod", but .class2() = c("lmerMod", "merMod")
   dispatch_classes <- .class2(dispatch_obj)
 
+  ## Environment where the S3 generic lives (needed when the generic's
+  ## package is not attached, e.g. pkg::generic(...) |> futurize())
+  fcn_env <- environment(fcn)
+  if (is.null(fcn_env) || !identical(get0(fcn_name, mode = "function", envir = fcn_env, inherits = TRUE), fcn)) {
+    e <- new.env(parent = if (is.null(fcn_env)) envir else fcn_env)
+    e[[fcn_name]] <- fcn
+    fcn_env <- e
+  }
+
   ## Walk the class hierarchy to find a dispatched S3 method
+  check_caller_env <- !identical(fcn_env, envir) &&
+    identical(get0(fcn_name, mode = "function", envir = envir, inherits = TRUE), fcn)
   method <- NULL
   dispatch_class <- NULL
   for (cls in dispatch_classes) {
-    m <- getS3method(fcn_name, cls, optional = TRUE)
+    m <- getS3method(fcn_name, cls, optional = TRUE, envir = fcn_env)
+    if (is.null(m) && check_caller_env) {
+      m <- getS3method(fcn_name, cls, optional = TRUE, envir = envir)
+    }
     if (!is.null(m)) {
       method <- m
       dispatch_class <- cls

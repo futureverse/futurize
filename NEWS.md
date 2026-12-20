@@ -19,6 +19,12 @@
 
 ## Bug Fixes
 
+ * Futurizing a namespace-qualified call to an S3 generic function,
+   e.g. `strucchange::breakpoints(Nile ~ 1) |> futurize()` or
+   `stars::st_apply(s, MARGIN = 1, FUN = mean) |> futurize()`, failed
+   with "Do not know how to futurize function" if the package was not
+   attached via `library()`.
+
  * Futurized functions in **fgsea**, **GSVA**, **Rsamtools**,
    **scater**, **scuttle**, and **sva** had incorrect default future
    labels.

@@ -182,6 +182,23 @@ res <- find_s3_method(
 )
 stopifnot(is.null(res))
 
+## S3 generic living in an unattached environment/namespace (e.g. pkg::gen(x))
+unattached_env <- new.env(parent = baseenv())
+unattached_env$unattached_gen <- function(x) UseMethod("unattached_gen")
+environment(unattached_env$unattached_gen) <- unattached_env
+unattached_env$unattached_gen.myClass <- function(x) x
+environment(unattached_env$unattached_gen.myClass) <- unattached_env
+obj_cls <- structure(1, class = "myClass")
+res <- find_s3_method(
+  fcn = unattached_env$unattached_gen, fcn_name = "unattached_gen",
+  call = quote(unattached_gen(obj_cls)), envir = environment()
+)
+stopifnot(
+  is.list(res),
+  res$name == "unattached_gen.myClass",
+  res$class == "myClass"
+)
+
 
 message("*** append_call_arguments()")
 call <- quote(my_fcn(x, y))
