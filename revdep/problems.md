@@ -28,7 +28,7 @@ Using PKG_LIBS=-lxml2 -lz -llzma -lm -ldl
 Expat found: offset filtering enabled.
 ** libs
 using C compiler: ‘gcc (GCC) 13.3.1 20240611 (Red Hat 13.3.1-2)’
-gcc -std=gnu2x -I"/wynton/home/cbi/shared/software/CBI/_rocky8/R-4.6.1-gcc13/lib64/R/include" -DNDEBUG -I/usr/include/libxml2  -DMARCXMLR_HAS_EXPAT  -I/usr/local/include    -fpic  -g -O2  -c marcxml-native.c -o marcxml-native.o
+gcc -std=gnu2x -I"/wynton/home/cbi/shared/software/CBI/_rocky8/R-4.6.2-gcc13/lib64/R/include" -DNDEBUG -I/usr/include/libxml2  -DMARCXMLR_HAS_EXPAT  -I/usr/local/include    -fpic  -g -O2  -c marcxml-native.c -o marcxml-native.o
 ...
 In file included from /usr/include/libxml2/libxml/globals.h:20,
                  from /usr/include/libxml2/libxml/xmlIO.h:117,
@@ -37,7 +37,7 @@ In file included from /usr/include/libxml2/libxml/globals.h:20,
 /usr/include/libxml2/libxml/SAX.h:104:17: note: previous declaration of ‘attribute’ with type ‘void(void *, const xmlChar *, const xmlChar *)’ {aka ‘void(void *, const unsigned char *, const unsigned char *)’}
   104 |                 attribute                       (void *ctx,
       |                 ^~~~~~~~~
-make: *** [/wynton/home/cbi/shared/software/CBI/_rocky8/R-4.6.1-gcc13/lib64/R/etc/Makeconf:190: marcxml-native.o] Error 1
+make: *** [/wynton/home/cbi/shared/software/CBI/_rocky8/R-4.6.2-gcc13/lib64/R/etc/Makeconf:190: marcxml-native.o] Error 1
 ERROR: compilation failed for package ‘marcxmlr’
 * removing ‘/scratch/henrik/revdep/futurize/checks/marcxmlr/new/marcxmlr.Rcheck/marcxmlr’
 
@@ -55,7 +55,7 @@ Using PKG_LIBS=-lxml2 -lz -llzma -lm -ldl
 Expat found: offset filtering enabled.
 ** libs
 using C compiler: ‘gcc (GCC) 13.3.1 20240611 (Red Hat 13.3.1-2)’
-gcc -std=gnu2x -I"/wynton/home/cbi/shared/software/CBI/_rocky8/R-4.6.1-gcc13/lib64/R/include" -DNDEBUG -I/usr/include/libxml2  -DMARCXMLR_HAS_EXPAT  -I/usr/local/include    -fpic  -g -O2  -c marcxml-native.c -o marcxml-native.o
+gcc -std=gnu2x -I"/wynton/home/cbi/shared/software/CBI/_rocky8/R-4.6.2-gcc13/lib64/R/include" -DNDEBUG -I/usr/include/libxml2  -DMARCXMLR_HAS_EXPAT  -I/usr/local/include    -fpic  -g -O2  -c marcxml-native.c -o marcxml-native.o
 ...
 In file included from /usr/include/libxml2/libxml/globals.h:20,
                  from /usr/include/libxml2/libxml/xmlIO.h:117,
@@ -64,7 +64,7 @@ In file included from /usr/include/libxml2/libxml/globals.h:20,
 /usr/include/libxml2/libxml/SAX.h:104:17: note: previous declaration of ‘attribute’ with type ‘void(void *, const xmlChar *, const xmlChar *)’ {aka ‘void(void *, const unsigned char *, const unsigned char *)’}
   104 |                 attribute                       (void *ctx,
       |                 ^~~~~~~~~
-make: *** [/wynton/home/cbi/shared/software/CBI/_rocky8/R-4.6.1-gcc13/lib64/R/etc/Makeconf:190: marcxml-native.o] Error 1
+make: *** [/wynton/home/cbi/shared/software/CBI/_rocky8/R-4.6.2-gcc13/lib64/R/etc/Makeconf:190: marcxml-native.o] Error 1
 ERROR: compilation failed for package ‘marcxmlr’
 * removing ‘/scratch/henrik/revdep/futurize/checks/marcxmlr/old/marcxmlr.Rcheck/marcxmlr’
 
