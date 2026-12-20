@@ -19,6 +19,10 @@
 
 ## Bug Fixes
 
+ * Printing a futurized call wrapped in `{ ... }` or `( ... )`, e.g.
+   `{ lapply(xs, fcn) } |> futurize(eval = FALSE)`, failed with
+   `inherits(x, "call") is not TRUE`.
+
  * Futurizing a namespace-qualified call to an S3 generic function,
    e.g. `strucchange::breakpoints(Nile ~ 1) |> futurize()` or
    `stars::st_apply(s, MARGIN = 1, FUN = mean) |> futurize()`, failed

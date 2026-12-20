@@ -56,7 +56,7 @@ descend_wrappers <- function(expr, envir = parent.frame(), unwrap, what = "unwra
 
 #' @export
 print.transpiled_call <- function(x, ...) {
-  stopifnot(inherits(x, "call"))
+  stopifnot(is.call(x))
 
   ...x_org... <- x
 

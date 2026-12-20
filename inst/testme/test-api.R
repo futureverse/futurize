@@ -32,6 +32,15 @@ if (requireNamespace("future.apply", quietly = TRUE)) {
   expr <- lapply(1:3, identity) |> futurize(seed = NULL, eval = FALSE)
   stopifnot("future.seed" %in% names(expr), is.null(expr[["future.seed"]]))
   print(expr)
+
+  message("print() futurized calls wrapped in { ... } and ( ... ):")
+  expr_brace <- { lapply(1:3, identity) } |> futurize(eval = FALSE)
+  res <- print(expr_brace)
+  stopifnot(identical(res, expr_brace))
+
+  expr_paren <- ( lapply(1:3, identity) ) |> futurize(eval = FALSE)
+  res <- print(expr_paren)
+  stopifnot(identical(res, expr_paren))
 }
 
 ## Cannot futurize non-calls
