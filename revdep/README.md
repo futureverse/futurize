@@ -10,7 +10,7 @@
 |collate  |en_US.UTF-8                                                            |
 |ctype    |en_US.UTF-8                                                            |
 |tz       |America/Los_Angeles                                                    |
-|date     |2026-12-21                                                             |
+|date     |2026-12-21 (b)                                                         |
 |pandoc   |3.14 @ /wynton/home/cbi/shared/software/CBI/pandoc-3.14/bin/pandoc     |
 |quarto   |1.11.9 @ /wynton/home/cbi/shared/software/CBI/quarto-1.11.9/bin/quarto |
 
