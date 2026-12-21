@@ -7,6 +7,7 @@ fcns <- tryCatch({
 }, error = identity)
 print(fcns)
 stopifnot(is.character(fcns), length(fcns) > 0L)
+stopifnot("%do%" %in% fcns, !"%dopar%" %in% fcns, !"%dofuture%" %in% fcns)
 options(future.rng.onMisuse = "error")
 
 plan(multisession)

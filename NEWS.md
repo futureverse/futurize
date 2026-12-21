@@ -19,6 +19,10 @@
 
 ## Bug Fixes
 
+ * `futurize_supported_functions()` omitted functions that a package
+   re-exports, e.g. `scater::runPCA()`, and listed `%dopar%` and
+   `%dofuture%` for **foreach**, which cannot be futurized.
+
  * Futurized **partykit** and **sandwich** functions embedded a closure
    with its enclosing environments (~580 kB) in the transpiled call.
    It now uses a quoted function expression instead.
