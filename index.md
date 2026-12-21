@@ -40,8 +40,8 @@ useful when troubleshooting or debugging.
 Using **futurize** comes with a zero risk buy-in. If there is ever a
 parallel universe where
 [`futurize()`](https://futurize.futureverse.org/reference/futurize.md)
-suddenly stops working, setting `futurize <- identical` avoids rewrites
-while make all code to run sequentially.
+suddenly stops working, setting `futurize <- identity` avoids rewrites
+while making all code run sequentially.
 
 ## Supported map-reduce packages
 
@@ -127,13 +127,13 @@ parallelization.
 | **[caret](https://cran.r-project.org/package=caret)** | `bag()`, `gafs()`, `nearZeroVar()`, `rfe()`, `safs()`, `sbf()`, `train()` | **[doFuture](https://doFuture.futureverse.org)** |
 | **[DiceKriging](https://cran.r-project.org/package=DiceKriging)** | `km()` | **[doFuture](https://doFuture.futureverse.org)** |
 | **[ez](https://cran.r-project.org/package=ez)** | `ezBoot()`, `ezPerm()`, `ezPlot2()` | **[doFuture](https://doFuture.futureverse.org)** |
-| **[fwb](https://ngreifer.github.io/fwb/)** | `fwb()`, `vcovFWB()` | \- |
+| **[fwb](https://ngreifer.github.io/fwb/)** | `fwb()`, `vcovFWB()` | **[future.apply](https://future.apply.futureverse.org)** |
 | **[gamlss](https://cran.r-project.org/package=gamlss)** | `add1All()`, `add1TGD()`, `drop1All()`, `drop1TGD()`, `gamlssCV()` | \- |
 | **[glmmTMB](https://cran.r-project.org/package=glmmTMB)** | [`profile()`](https://rdrr.io/r/stats/profile.html) for ‘glmmTMB’ | \- |
 | **[glmnet](https://cran.r-project.org/package=glmnet)** | `cv.glmnet()` | **[doFuture](https://doFuture.futureverse.org)** |
 | **[kernelshap](https://cran.r-project.org/package=kernelshap)** | `kernelshap()`, `permshap()` | **[doFuture](https://doFuture.futureverse.org)** |
 | **[lavaan](https://cran.r-project.org/package=lavaan)** | `bootstrapLavaan()`, `cfa()`, `cfaList()`, `growth()`, `lavaan()`, `lavaanList()`, `lavBootstrap()`, `lavPredict()`, `lavSimulate()`, `sem()`, `semList()` | \- |
-| **[lme4](https://cran.r-project.org/package=lme4)** | `allFit()`, `bootMer()`, [`influence()`](https://rdrr.io/r/stats/lm.influence.html) and [`profile()`](https://rdrr.io/r/stats/profile.html) for ‘merMod’ | \- |
+| **[lme4](https://cran.r-project.org/package=lme4)** | `allFit()`, `bootMer()`, [`influence()`](https://rdrr.io/r/stats/lm.influence.html) and [`profile()`](https://rdrr.io/r/stats/profile.html) for ‘merMod’ | **[future.apply](https://future.apply.futureverse.org)** |
 | **[metafor](https://cran.r-project.org/package=metafor)** | [`profile()`](https://rdrr.io/r/stats/profile.html), [`rstudent()`](https://rdrr.io/r/stats/influence.measures.html), [`cooks.distance()`](https://rdrr.io/r/stats/influence.measures.html), [`dfbetas()`](https://rdrr.io/r/stats/influence.measures.html) for ‘rma’ | \- |
 | **[mgcv](https://cran.r-project.org/package=mgcv)** | `bam()`, [`predict()`](https://rdrr.io/r/stats/predict.html) for ‘bam’ | \- |
 | **[mlr3](https://cran.r-project.org/package=mlr3)** | `resample()`, `benchmark()` | **[future.apply](https://future.apply.futureverse.org)** |
@@ -147,7 +147,7 @@ parallelization.
 | **[rugarch](https://cran.r-project.org/package=rugarch)** | `arfimacv()`, `arfimadistribution()`, `arfimaroll()`, `autoarfima()`, `multifilter()`, `multifit()`, `multiforecast()`, `ugarchboot()`, `ugarchdistribution()`, `ugarchroll()` | \- |
 | **[sandwich](https://cran.r-project.org/package=sandwich)** | `vcovBS()`, `vcovJK()` | **[future.apply](https://future.apply.futureverse.org)** |
 | **[seriation](https://cran.r-project.org/package=seriation)** | `seriate_best()`, `seriate_rep()` | **[doFuture](https://doFuture.futureverse.org)** |
-| **[shapr](https://cran.r-project.org/package=shapr)** | `explain()`, `explain_forecast()` | \- |
+| **[shapr](https://cran.r-project.org/package=shapr)** | `explain()`, `explain_forecast()` | **[future.apply](https://future.apply.futureverse.org)** |
 | **[Sim.DiffProc](https://cran.r-project.org/package=Sim.DiffProc)** | `MCM.sde()` | \- |
 | **[SimDesign](https://cran.r-project.org/package=SimDesign)** | `runSimulation()`, `runArraySimulation()` | \- |
 | **[spdep](https://cran.r-project.org/package=spdep)** | `EBImoran.mc()`, `geary.mc()`, `lee.mc()`, `licd_multi()`, `local_joincount_uni()`, `localC_perm()`, `localG_perm()`, `localmoran_bv()`, `localmoran_perm()`, `localmoran.exact()`, `localmoran.exact.alt()`, `localmoran.sad()`, `LOSH.mc()`, `moran_bv()`, `moran.mc()`, `nbcosts()`, `normalized.moran.mc()`, `prunecost()`, `sp.mantel.mc()` | \- |
@@ -206,7 +206,7 @@ Here are some examples:
 \
 `fit`` ``<-`` ``pvclust``::`[`pvclust`](https://rdrr.io/pkg/pvclust/man/pvclust.html)`(``mtcars``, nboot ``=`` ``1000``)`` ``|>`` `[`futurize`](https://futurize.futureverse.org/reference/futurize.md)`(``)`\
 \
-`v`` ``<-`` ``sandwich``::`[`vcovBS`](https://rdrr.io/pkg/sandwich/man/vcovBS.html)`(``fm``)`` ``|>`` `[`futurize`](https://futurize.futureverse.org/reference/futurize.md)`(``)`\
+`v`` ``<-`` ``sandwich``::`[`vcovBS`](https://zeileis.codeberg.page/sandwich/reference/vcovBS.html)`(``fm``)`` ``|>`` `[`futurize`](https://futurize.futureverse.org/reference/futurize.md)`(``)`\
 \
 `sc`` ``<-`` ``riskRegression``::`[`Score`](https://rdrr.io/pkg/riskRegression/man/Score.html)`(`[`list`](https://rdrr.io/r/base/list.html)`(``"CSC"`` ``=`` ``fit``)``, data ``=`` ``d``,`\
 `  formula ``=`` ``Hist``(``time``, ``event``)`` ``~`` ``1``, times ``=`` ``5``, B ``=`` ``100``,`\

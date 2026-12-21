@@ -13,7 +13,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">futurize</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0-9007</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0-9023</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -144,8 +144,20 @@
 </ul></div>
 <div class="section level3">
 <h3 id="bug-fixes-development-version">Bug Fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
-<ul><li><p>Futurized functions in <strong>fgsea</strong>, <strong>GSVA</strong>, <strong>Rsamtools</strong>, <strong>scater</strong>, <strong>scuttle</strong>, and <strong>sva</strong> had incorrect default future labels.</p></li>
-<li><p>Package tests no longer assume that the <strong>listenv</strong> package is installed.</p></li>
+<ul><li><p>Futurizing an S3 or S4 generic call wrapped in <code>{ ... }</code>, <code><a href="https://rdrr.io/r/base/eval.html" class="external-link">local()</a></code>, or <code><a href="https://rdrr.io/r/base/with.html" class="external-link">with()</a></code>, where the first argument is defined inside that construct, e.g. <code>{ fit &lt;- lmer(...); influence(fit) } |&gt; futurize()</code> or <code>with(models, influence(fit)) |&gt; futurize()</code>, failed to identify the method to dispatch to.</p></li>
+<li><p>Futurizing a namespace-qualified call to an S3 generic function, e.g. <code>strucchange::breakpoints(Nile ~ 1) |&gt; futurize()</code> or <code>stars::st_apply(s, MARGIN = 1, FUN = mean) |&gt; futurize()</code>, failed with “Do not know how to futurize function” if the package was not attached via <code><a href="https://rdrr.io/r/base/library.html" class="external-link">library()</a></code>.</p></li>
+<li><p><code><a href="../reference/futurize.html">futurize()</a></code> rewrote RNG-related warnings and errors from user code to suggest <code>futurize(rng = TRUE)</code> even when futurization was disabled, e.g. <code>futurize(when = FALSE)</code>, <code>futurize(FALSE)</code>, or <code>options(futurize.enable = FALSE)</code>.</p></li>
+<li><p>Printing a futurized call wrapped in <code>{ ... }</code> or <code>( ... )</code>, e.g. <code>{ lapply(xs, fcn) } |&gt; futurize(eval = FALSE)</code>, failed with <code>inherits(x, "call") is not TRUE</code>.</p></li>
+<li><p>Futurizing a nested transpiler call wrapped in <code>{ ... }</code>, <code>( ... )</code>, or another unwrappable construct, e.g. <code>{ lapply(xs, fcn) |&gt; progressify() } |&gt; futurize()</code>, failed with <code>call_pos == 1L are not all TRUE</code>.</p></li>
+<li><p>Futurizing a wrapped call with named arguments passed before the wrapped expression, e.g. <code>withCallingHandlers(warning = handler, lapply(xs, fcn)) |&gt; futurize()</code>, <code>local(envir = env, lapply(xs, fcn)) |&gt; futurize()</code>, or <code>with(expr = lapply(xs, fcn), data = df) |&gt; futurize()</code>, failed to unwrap the expression.</p></li>
+<li><p><code><a href="../reference/futurize_supported_packages.html">futurize_supported_functions()</a></code> omitted functions that a package re-exports, e.g. <code><a href="https://rdrr.io/pkg/BiocSingular/man/runPCA.html" class="external-link">scater::runPCA()</a></code>, and listed <code>%dopar%</code> and <code>%dofuture%</code> for <strong>foreach</strong>, which cannot be futurized.</p></li>
+<li><p>Futurizing <strong>BiocParallel</strong> functions leaked option <code>future.disposable</code> if the call failed or did not use <code>%dofuture%</code>, and dropped the futurize options for all but the first <code>%dofuture%</code> stage of multi-stage calls.</p></li>
+<li><p>Futurized functions in <strong>fgsea</strong>, <strong>GSVA</strong>, <strong>Rsamtools</strong>, <strong>scater</strong>, <strong>scuttle</strong>, and <strong>sva</strong> had incorrect default future labels.</p></li>
+<li><p>Futurizing <strong>fwb</strong> and <strong>pbapply</strong> functions with <code>options = list()</code>, e.g. <code>pblapply(xs, fcn) |&gt; futurize(options = list())</code>, failed with <code>attempt to set an attribute on NULL</code>. Also, <strong>future.apply</strong> is now declared as a required package for these transpilers.</p></li>
+<li><p>Futurizing <code>foreach(...) %:% when(...) %do% { ... }</code> failed with <code>unused argument (.options.future = ...)</code>. The future options are now added to the right-most <code><a href="https://rdrr.io/pkg/foreach/man/foreach.html" class="external-link">foreach()</a></code> call in the <code>%:%</code> chain.</p></li>
+<li><p>Futurized <strong>partykit</strong> and <strong>sandwich</strong> functions embedded a closure with its enclosing environments (~580 kB) in the transpiled call. It now uses a quoted function expression instead.</p></li>
+<li><p>Futurizing <code>pvclust::pvclust(..., parallel = &lt;value&gt;)</code> and <code>riskRegression::Score(..., progress.bar = &lt;value&gt;)</code> silently ignored or overwrote the user-specified argument. They now produce an error saying that the argument is controlled by <code><a href="../reference/futurize.html">futurize()</a></code>.</p></li>
+<li><p>Futurized <code><a href="https://rspatial.github.io/terra/reference/app.html" class="external-link">terra::app()</a></code>, <code><a href="https://rspatial.github.io/terra/reference/lapp.html" class="external-link">terra::lapp()</a></code>, and <code><a href="https://rspatial.github.io/terra/reference/predict.html" class="external-link">terra::predict()</a></code> used the literal future label <code>"fz:terra::app-%d"</code> (and similar), and did not check for the required R (&gt;= 4.4.0).</p></li>
 </ul></div>
 </div>
     <div class="section level2">

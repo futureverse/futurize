@@ -35,7 +35,7 @@
 
     <a class="navbar-brand me-2" href="index.html">futurize</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0-9007</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0-9023</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -179,7 +179,7 @@
 <span><span class="va">b</span> <span class="op">&lt;-</span> <span class="fu">boot</span><span class="op">(</span><span class="va">city</span>, <span class="va">ratio</span>, R <span class="op">=</span> <span class="fl">999</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="reference/futurize.html">futurize</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p>The <code><a href="reference/futurize.html">futurize()</a></code> function parallelizes via <strong><a href="https://www.futureverse.org" class="external-link">futureverse</a></strong>, meaning your code can take advantage of any <strong><a href="https://www.futureverse.org/backends.html" class="external-link">supported future backends</a></strong>, whether it be parallelization on your local computer, across multiple computers, in the cloud, or on a high-performance compute (HPC) cluster. The <strong>futurize</strong> package has only one hard dependency - the <strong><a href="https://future.futureverse.org" class="external-link">future</a></strong> package. All other dependencies are optional “buy-in” dependencies as shown in the below tables.</p>
 <p>In addition to getting access to all future-based parallel backends, by using <code><a href="reference/futurize.html">futurize()</a></code> you also get access to all the benefits that come with <strong>futureverse</strong>, including <strong>structured concurrency</strong>. For example, it ensures that remaining parallel tasks are cancelled if there is an error or an interrupt. Also, if the function you parallelize outputs messages and warnings, they will be relayed from the parallel worker to your main R session, just as you get when running sequentially. This is particularly useful when troubleshooting or debugging.</p>
-<p>Using <strong>futurize</strong> comes with a zero risk buy-in. If there is ever a parallel universe where <code><a href="reference/futurize.html">futurize()</a></code> suddenly stops working, setting <code>futurize &lt;- identical</code> avoids rewrites while make all code to run sequentially.</p>
+<p>Using <strong>futurize</strong> comes with a zero risk buy-in. If there is ever a parallel universe where <code><a href="reference/futurize.html">futurize()</a></code> suddenly stops working, setting <code>futurize &lt;- identity</code> avoids rewrites while making all code run sequentially.</p>
 </div>
 <div class="section level2">
 <h2 id="supported-map-reduce-packages">Supported map-reduce packages<a class="anchor" aria-label="anchor" href="#supported-map-reduce-packages"></a>
@@ -345,7 +345,7 @@
 <td>
 <code>fwb()</code>, <code>vcovFWB()</code>
 </td>
-<td>-</td>
+<td><strong><a href="https://future.apply.futureverse.org" class="external-link">future.apply</a></strong></td>
 </tr>
 <tr>
 <td><strong><a href="https://cran.r-project.org/package=gamlss" class="external-link">gamlss</a></strong></td>
@@ -383,7 +383,7 @@
 <td><strong><a href="https://cran.r-project.org/package=lme4" class="external-link">lme4</a></strong></td>
 <td>
 <code>allFit()</code>, <code>bootMer()</code>, <code><a href="https://rdrr.io/r/stats/lm.influence.html" class="external-link">influence()</a></code> and <code><a href="https://rdrr.io/r/stats/profile.html" class="external-link">profile()</a></code> for ‘merMod’</td>
-<td>-</td>
+<td><strong><a href="https://future.apply.futureverse.org" class="external-link">future.apply</a></strong></td>
 </tr>
 <tr>
 <td><strong><a href="https://cran.r-project.org/package=metafor" class="external-link">metafor</a></strong></td>
@@ -475,7 +475,7 @@
 <td>
 <code>explain()</code>, <code>explain_forecast()</code>
 </td>
-<td>-</td>
+<td><strong><a href="https://future.apply.futureverse.org" class="external-link">future.apply</a></strong></td>
 </tr>
 <tr>
 <td><strong><a href="https://cran.r-project.org/package=Sim.DiffProc" class="external-link">Sim.DiffProc</a></strong></td>
@@ -583,7 +583,7 @@
 <span></span>
 <span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu">pvclust</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/pvclust/man/pvclust.html" class="external-link">pvclust</a></span><span class="op">(</span><span class="va">mtcars</span>, nboot <span class="op">=</span> <span class="fl">1000</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="reference/futurize.html">futurize</a></span><span class="op">(</span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">v</span> <span class="op">&lt;-</span> <span class="fu">sandwich</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/sandwich/man/vcovBS.html" class="external-link">vcovBS</a></span><span class="op">(</span><span class="va">fm</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="reference/futurize.html">futurize</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="va">v</span> <span class="op">&lt;-</span> <span class="fu">sandwich</span><span class="fu">::</span><span class="fu"><a href="https://zeileis.codeberg.page/sandwich/reference/vcovBS.html" class="external-link">vcovBS</a></span><span class="op">(</span><span class="va">fm</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="reference/futurize.html">futurize</a></span><span class="op">(</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">sc</span> <span class="op">&lt;-</span> <span class="fu">riskRegression</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/riskRegression/man/Score.html" class="external-link">Score</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="st">"CSC"</span> <span class="op">=</span> <span class="va">fit</span><span class="op">)</span>, data <span class="op">=</span> <span class="va">d</span>,</span>
 <span>  formula <span class="op">=</span> <span class="fu">Hist</span><span class="op">(</span><span class="va">time</span>, <span class="va">event</span><span class="op">)</span> <span class="op">~</span> <span class="fl">1</span>, times <span class="op">=</span> <span class="fl">5</span>, B <span class="op">=</span> <span class="fl">100</span>,</span>

@@ -57,5 +57,5 @@ if (requireNamespace("doFuture")) {
   fcns <- futurize_supported_functions("foreach")
   print(fcns)
 }
-#> [1] "%do%"    "%dopar%"
+#> [1] "%do%"
 ```
