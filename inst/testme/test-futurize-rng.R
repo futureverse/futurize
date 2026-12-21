@@ -1,7 +1,8 @@
 #' @tags pkg-future.apply
 #' @tags pkg-doFuture
-if (requireNamespace("future.apply")) {
 library(futurize)
+
+if (requireNamespace("future.apply")) {
 options(future.rng.onMisuse = "error")
 
 plan(multisession, workers = 2L)
@@ -174,13 +175,15 @@ for (seed in list(TRUE, FALSE, 42L)) {
   )
 }
 
-res <- tryCatch({
-  futurize(lapply(1:2, identity), rng = TRUE, seed = TRUE, eval = FALSE)
-}, error = identity)
-stopifnot(
-  inherits(res, "error"),
-  grepl("'rng' and 'seed'", conditionMessage(res), fixed = TRUE)
-)
+if (requireNamespace("future.apply", quietly = TRUE)) {
+  res <- tryCatch({
+    futurize(lapply(1:2, identity), rng = TRUE, seed = TRUE, eval = FALSE)
+  }, error = identity)
+  stopifnot(
+    inherits(res, "error"),
+    grepl("'rng' and 'seed'", conditionMessage(res), fixed = TRUE)
+  )
+}
 
 
 message("*** futurize_options(rng = <invalid>) - error")

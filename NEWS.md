@@ -51,8 +51,8 @@
    **scater**, **scuttle**, and **sva** had incorrect default future
    labels.
 
- * Package tests no longer assume that the **listenv** package is
-   installed.
+ * Package tests no longer assume that the **future.apply** or
+   **listenv** packages are installed.
 
 
 # Version 1.2.0 [2026-11-23]

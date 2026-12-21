@@ -75,11 +75,14 @@ stopifnot(inherits(res, "error"))
 # make_futurize_for_*() eagerly force defaults and args in for-loops
 # --------------------------------------------------------------------
 message("make_futurize_for_*() eager evaluation in for-loops")
-for (maker_name in c(
-  "make_futurize_for_doFuture",
+maker_names <- c(
   "make_futurize_for_makeClusterFuture",
-  "make_futurize_for_future.apply"
-)) {
+  if (requireNamespace("future.apply", quietly = TRUE)) c(
+    "make_futurize_for_doFuture",
+    "make_futurize_for_future.apply"
+  )
+)
+for (maker_name in maker_names) {
   maker <- get(maker_name, envir = asNamespace("futurize"))
   transpilers <- list()
   for (nm in c("first", "second")) {

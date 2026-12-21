@@ -47,29 +47,29 @@ if (requireNamespace("doFuture", quietly = TRUE)) {
   result <- futurize:::make_options_for_doFuture(opts, wrap = FALSE)
   stopifnot("chunk.size" %in% names(result))
   stopifnot(!("chunk_size" %in% names(result)))
+
+  ## Required packages are appended to user-specified packages
+  opts <- futurize:::make_options_for_doFuture(futurize_options(packages = "tools"), defaults = list(packages = "lme4"), wrap = FALSE)
+  str(opts)
+  stopifnot(identical(opts[["packages"]], c("tools", "lme4")))
+
+  ## ... without duplicates
+  opts <- futurize:::make_options_for_doFuture(futurize_options(packages = c("lme4", "tools")), defaults = list(packages = "lme4"), wrap = FALSE)
+  str(opts)
+  stopifnot(identical(opts[["packages"]], c("lme4", "tools")))
+
+  ## Assert that future options are properly named
+  options <- list(seed = TRUE)
+  attr(options, "specified") <- "seed"
+  doFuture_options <- futurize:::make_options_for_doFuture(options, wrap = TRUE)
+  print(doFuture_options)
+  stopifnot(
+    length(doFuture_options) == 1L,
+    names(doFuture_options) == ".options.future"
+  )
+  opts <- doFuture_options[[".options.future"]]
+  stopifnot(
+    length(opts) == 1L,
+    names(opts) == "seed"
+  )
 }
-
-## Required packages are appended to user-specified packages
-opts <- futurize:::make_options_for_doFuture(futurize_options(packages = "tools"), defaults = list(packages = "lme4"), wrap = FALSE)
-str(opts)
-stopifnot(identical(opts[["packages"]], c("tools", "lme4")))
-
-## ... without duplicates
-opts <- futurize:::make_options_for_doFuture(futurize_options(packages = c("lme4", "tools")), defaults = list(packages = "lme4"), wrap = FALSE)
-str(opts)
-stopifnot(identical(opts[["packages"]], c("lme4", "tools")))
-
-## Assert that future options are properly named
-options <- list(seed = TRUE)
-attr(options, "specified") <- "seed"
-doFuture_options <- futurize:::make_options_for_doFuture(options, wrap = TRUE)
-print(doFuture_options)
-stopifnot(
-  length(doFuture_options) == 1L,
-  names(doFuture_options) == ".options.future"
-)
-opts <- doFuture_options[[".options.future"]]
-stopifnot(
-  length(opts) == 1L,
-  names(opts) == "seed"
-)

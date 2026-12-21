@@ -96,14 +96,16 @@ stopifnot(
 
 ## Cannot futurize S3 methods that are not supported, which should
 ## give an informative error naming the method and its package
-fit <- lm(dist ~ speed, data = cars)
-res <- tryCatch(summary(fit) |> futurize::futurize(), error = identity)
-print(res)
-stopifnot(
-  inherits(res, "error"),
-  grepl("summary.lm()", conditionMessage(res), fixed = TRUE),
-  grepl("stats", conditionMessage(res), fixed = TRUE)
-)
+if (requireNamespace("future.apply", quietly = TRUE)) {
+  fit <- lm(dist ~ speed, data = cars)
+  res <- tryCatch(summary(fit) |> futurize::futurize(), error = identity)
+  print(res)
+  stopifnot(
+    inherits(res, "error"),
+    grepl("summary.lm()", conditionMessage(res), fixed = TRUE),
+    grepl("stats", conditionMessage(res), fixed = TRUE)
+  )
+}
 
 ## Cannot futurize expressions that are not function calls
 x <- 1:3
@@ -156,12 +158,14 @@ print(pkgs)
 pkgs <- futurize_supported_packages()
 stopifnot(all(c("base", "stats") %in% pkgs))
 
-for (pkg in rep(c("base", "stats"), times = 2L)) {
-  cat(sprintf("Package %s:\n", pkg))
-  fcns <- tryCatch({
-    futurize::futurize_supported_functions(pkg)
-  }, error = identity)
-  print(fcns)
-  stopifnot(is.character(fcns), length(fcns) > 0L)
+if (requireNamespace("future.apply", quietly = TRUE)) {
+  for (pkg in rep(c("base", "stats"), times = 2L)) {
+    cat(sprintf("Package %s:\n", pkg))
+    fcns <- tryCatch({
+      futurize::futurize_supported_functions(pkg)
+    }, error = identity)
+    print(fcns)
+    stopifnot(is.character(fcns), length(fcns) > 0L)
+  }
 }
 
