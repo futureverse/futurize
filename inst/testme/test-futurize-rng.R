@@ -22,6 +22,28 @@ set.seed(42)
 y2 <- lapply(xs, fcn) |> futurize(rng = TRUE)
 stopifnot(identical(y2, y_rng))
 
+message("*** RNG conditions are not rewritten when futurize() is disabled")
+rng_warning <- function() {
+  cond <- structure(
+    class = c("RngFutureWarning", "RngFutureCondition", "FutureCondition", "warning", "condition"),
+    list(message = "Original message", call = NULL)
+  )
+  warning(cond)
+  42L
+}
+{
+  res <- tryCatch({
+    rng_warning() |> futurize(when = FALSE)
+  }, warning = identity)
+  stopifnot(identical(conditionMessage(res), "Original message"))
+}
+oopts <- options(futurize.enable = FALSE)
+res <- tryCatch({
+  rng_warning() |> futurize()
+}, warning = identity)
+options(oopts)
+stopifnot(identical(conditionMessage(res), "Original message"))
+
 message("*** futurize(rng = FALSE) - RNG misuse is detected")
 res <- tryCatch({
   lapply(xs, fcn) |> futurize(rng = FALSE)

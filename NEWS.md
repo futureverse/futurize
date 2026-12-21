@@ -19,6 +19,11 @@
 
 ## Bug Fixes
 
+ * `futurize()` rewrote RNG-related warnings and errors from user code
+   to suggest `futurize(rng = TRUE)` even when futurization was
+   disabled, e.g. `futurize(when = FALSE)`, `futurize(FALSE)`, or
+   `options(futurize.enable = FALSE)`.
+
  * `futurize_supported_functions()` omitted functions that a package
    re-exports, e.g. `scater::runPCA()`, and listed `%dopar%` and
    `%dofuture%` for **foreach**, which cannot be futurized.
