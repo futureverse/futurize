@@ -36,6 +36,11 @@
    disabled, e.g. `futurize(when = FALSE)`, `futurize(FALSE)`, or
    `options(futurize.enable = FALSE)`.
 
+ * RNG-misuse warnings and errors from `futurize()` no longer mention
+   internal backend details (such as `future.apply` iterations or
+   `foreach() %dofuture%` chunks), and at most one RNG-misuse warning
+   is emitted per `futurize()` call.
+
  * Printing a futurized call wrapped in `{ ... }` or `( ... )`, e.g.
    `{ lapply(xs, fcn) } |> futurize(eval = FALSE)`, failed with
    `inherits(x, "call") is not TRUE`.

@@ -51,18 +51,29 @@ res <- tryCatch({
 stopifnot(inherits(res, "error"))
 
 message("*** futurize(rng = FALSE) - RNG misuse suggests futurize(rng = TRUE)")
-stopifnot(grepl("futurize(rng = TRUE)", conditionMessage(res), fixed = TRUE))
-stopifnot(!grepl("future.seed", conditionMessage(res), fixed = TRUE))
-oopts <- options(future.rng.onMisuse = "warning")
-res <- tryCatch({
-  lapply(xs, fcn) |> futurize(rng = FALSE)
-}, warning = identity)
-options(oopts)
-print(res)
 stopifnot(
-  inherits(res, "RngFutureWarning"),
   grepl("futurize(rng = TRUE)", conditionMessage(res), fixed = TRUE),
-  grepl("futurize(rng = NA)", conditionMessage(res), fixed = TRUE)
+  grepl("A futurized call unexpectedly generated random numbers", conditionMessage(res), fixed = TRUE),
+  !grepl("future.apply", conditionMessage(res), fixed = TRUE),
+  !grepl("future.seed", conditionMessage(res), fixed = TRUE)
+)
+oopts <- options(future.rng.onMisuse = "warning")
+warnings <- list()
+withCallingHandlers({
+  y <- lapply(xs, fcn) |> futurize(rng = FALSE)
+}, warning = function(w) {
+  warnings[[length(warnings) + 1L]] <<- w
+  invokeRestart("muffleWarning")
+})
+options(oopts)
+print(warnings)
+stopifnot(
+  length(warnings) == 1L,
+  inherits(warnings[[1L]], "RngFutureWarning"),
+  grepl("futurize(rng = TRUE)", conditionMessage(warnings[[1L]]), fixed = TRUE),
+  grepl("futurize(rng = NA)", conditionMessage(warnings[[1L]]), fixed = TRUE),
+  grepl("A futurized call unexpectedly generated random numbers", conditionMessage(warnings[[1L]]), fixed = TRUE),
+  !grepl("future.apply", conditionMessage(warnings[[1L]]), fixed = TRUE)
 )
 
 ## Also for futurized purrr::map(), whose RNG-misuse condition is

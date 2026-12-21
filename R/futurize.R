@@ -195,9 +195,16 @@ futurize <- function(expr, substitute = TRUE, options = futurize_options(...), .
   }
 
   ## Adjust RNG-misuse warnings and errors to suggest futurize() options
+  rng_warned <- FALSE
   withCallingHandlers({
     transpile(expr, substitute = FALSE, options = options, when = when, eval = eval, disable = disable, type = "futurize::add-on", envir = envir, what = "futurize", debug = debug)
   }, RngFutureCondition = function(cond) {
+    if (inherits(cond, "warning")) {
+      if (rng_warned) {
+        invokeRestart("muffleWarning")
+      }
+      rng_warned <<- TRUE
+    }
     cond2 <- futurize_rng_condition(cond)
     if (is.null(cond2)) return()
     if (inherits(cond2, "warning")) {
@@ -234,6 +241,13 @@ fz <- futurize
 futurize_rng_condition <- function(cond) {
   msg <- conditionMessage(cond)
   if (grepl("futurize(rng = TRUE)", msg, fixed = TRUE)) return(NULL)
+
+  ## Hide backend implementation details in the leading description
+  msg <- sub(
+    "^UNRELIABLE VALUE: .*? unexpectedly generated random numbers",
+    "UNRELIABLE VALUE: A futurized call unexpectedly generated random numbers",
+    msg
+  )
 
   ## future's default message refers to future() argument 'seed'
   msg <- sub(" without specifying argument 'seed'", " without declaring so", msg, fixed = TRUE)
