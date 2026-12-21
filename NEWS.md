@@ -19,6 +19,11 @@
 
 ## Bug Fixes
 
+ * Futurizing a nested transpiler call wrapped in `{ ... }`, `( ... )`,
+   or another unwrappable construct, e.g.
+   `{ lapply(xs, fcn) |> progressify() } |> futurize()`, failed with
+   `call_pos == 1L are not all TRUE`.
+
  * Futurizing an S3 or S4 generic call wrapped in `{ ... }`, `local()`,
    or `with()`, where the first argument is defined inside that
    construct, e.g. `{ fit <- lmer(...); influence(fit) } |> futurize()`

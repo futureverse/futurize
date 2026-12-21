@@ -82,6 +82,8 @@ transpile <- local({
       if (!inherits(transpile, "transpiler")) break
   
       ## 1c. Generate transpiled expression of nested transpiler
+      call_pos <- transpiler[["call_pos"]]
+      inner_pos <- call_pos[-length(call_pos)]
       expr <- local({
         if (debug) {
           mdebug_push("Apply nested transpiler ...")
@@ -91,10 +93,16 @@ transpile <- local({
           })
           mprint(expr)
         }
-        parts <- as.list(expr)
+        target <- if (length(inner_pos) == 0L) expr else expr[[inner_pos]]
+        parts <- as.list(target)
         parts$eval <- FALSE
         expr2 <- as.call(parts)
-        expr <- eval(expr2, envir = envir)
+        target <- eval(expr2, envir = envir)
+        if (length(inner_pos) == 0L) {
+          expr <- target
+        } else {
+          expr[[inner_pos]] <- target
+        }
         expr
       })
     }
@@ -355,10 +363,9 @@ get_transpiler <- function(expr, envir = parent.frame(), unwrap = list(), type, 
     }
     transpiler <- list(
       label      = fcn_name,
-      transpiler = fcn
+      transpiler = fcn,
+      call_pos   = call_pos
     )
-
-    stopifnot(call_pos == 1L)
     return(transpiler)
   }
 

@@ -135,5 +135,18 @@ stopifnot(
 y <- { withCallingHandlers(lapply(1, identity), warning = identity) } |> futurize_and_verify()
 stopifnot(identical(y, truth))
 
+## Nested transpiler wrapped in { ... }, ( ... ), local(), suppressMessages()
+y <- { lapply(1, identity) |> futurize(when = FALSE) } |> futurize_and_verify()
+stopifnot(identical(y, truth))
+
+y <- ( lapply(1, identity) |> futurize(when = FALSE) ) |> futurize_and_verify()
+stopifnot(identical(y, truth))
+
+y <- suppressMessages({
+  x <- truth2
+  (lapply(x, identity) |> futurize(when = FALSE))
+}) |> futurize_and_verify()
+stopifnot(identical(y, truth2))
+
 plan(sequential)
 } ## if (requireNamespace("future.apply"))
