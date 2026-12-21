@@ -442,7 +442,8 @@ get_transpiler <- function(expr, envir = parent.frame(), unwrap = list(), type, 
   }
   
   ## Is there a registered transpiler for the function?
-  if (is.null(transpilers) || ! fcn_name %in% names(transpilers)) {
+  transpiler <- if (is.null(transpilers)) NULL else transpilers[[fcn_name]]
+  if (is.null(transpiler)) {
     ## Fallback: S3 generic dispatching to a method in another package
     ## Note: 'call' is expr[[call_pos]] = the function head symbol, not the
     ## full call. The full call expression including arguments is needed for
@@ -466,8 +467,6 @@ get_transpiler <- function(expr, envir = parent.frame(), unwrap = list(), type, 
       }
       stop_with_version(sprintf("Do not know how to %s function: %s()", what, deparse(call)))
     }
-  } else {
-    transpiler <- transpilers[[fcn_name]]
   }
   if (debug) {
     stopifnot(is.list(transpiler), "label" %in% names(transpiler), "transpiler" %in% names(transpiler))
