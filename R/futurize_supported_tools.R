@@ -53,14 +53,14 @@ futurize_supported_functions <- function(package) {
       activators <- db[[class]][[pkg]]
       lapply(activators, FUN = function(activator) activator())
     })
-    transpilers <- get_transpilers(class)
-    transpilers <- transpilers[names(transpilers) == package]
+    transpilers <- get_transpilers(class)[[package]]
+    if (is.null(transpilers)) return(character(0L))
     ## Drop stubs that are registered only to give an informative error
-    names <- lapply(transpilers, FUN = function(x) {
-      keep <- vapply(x, FUN.VALUE = NA, FUN = function(t) !isFALSE(t[["supported"]]))
-      names(x)[keep]
+    fcns <- names(transpilers)
+    keep <- vapply(fcns, FUN.VALUE = NA, FUN = function(fcn) {
+      !isFALSE(transpilers[[fcn]][["supported"]])
     })
-    names <- unlist(names, use.names = FALSE)
+    names <- fcns[keep]
     names <- unique(sort(names))
     names
   })

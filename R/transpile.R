@@ -513,14 +513,22 @@ get_transpilers <- function(type) {
 append_transpilers <- function(type, ...) {
   transpiler_db <- .env[["transpiler_db"]]
   transpilers <- transpiler_db[[type]]
-  if (is.null(transpilers)) transpilers <- list()
+  if (is.null(transpilers)) {
+    transpilers <- new.env(hash = TRUE, parent = emptyenv())
+    transpiler_db[[type]] <- transpilers
+    .env[["transpiler_db"]] <- transpiler_db
+  }
 
   ## Add new, or replace existing, transpiler sets per package
   sets <- c(...)
-  for (name in names(sets)) transpilers[name] <- sets[name]
-
-  transpiler_db[[type]] <- transpilers
-  .env[["transpiler_db"]] <- transpiler_db
+  for (name in names(sets)) {
+    pkg_set <- sets[[name]]
+    pkg_env <- new.env(hash = TRUE, parent = emptyenv())
+    if (length(pkg_set) > 0L) {
+      list2env(pkg_set, envir = pkg_env)
+    }
+    transpilers[[name]] <- pkg_env
+  }
 }
 
 
@@ -528,33 +536,19 @@ list_transpilers <- function(pattern = NULL, class) {
   data <- list()
   transpiler_db <- .env[["transpiler_db"]]
   db <- transpiler_db[[class]]
-  if (is.null(db)) db <- list()
+  if (is.null(db)) return(NULL)
   types <- names(db)
   if (!is.null(pattern)) {
     types <- grep(pattern, types, value = TRUE)
   }
   for (type in types) {
-    transpilers <- db[[type]]
-    fcns <- unique(names(transpilers))
-    for (fcn in fcns) {
-      idxs <- which(fcn == names(transpilers))
-      if (length(idxs) == 1) {
-        transpilers_fcn <- transpilers[idxs]
-      } else {
-        ## length(idxs) > 1 should not happen, but in case ...
-        transpilers_fcn <- list()
-        for (idx in idxs) {
-          transpilers_fcn <- c(transpilers_fcn, transpilers[idx])
-        }
-        drop <- duplicated(names(transpilers_fcn), fromLast = TRUE)
-        transpilers_fcn <- transpilers_fcn[!drop]
-      }
-      transpilers_fcn <- transpilers_fcn[order(names(transpilers_fcn))]
-      names <- names(transpilers_fcn)
-      labels <- vapply(transpilers_fcn, FUN = function(t) t$label, FUN.VALUE = "")
-      dd <- data.frame(type = type, fcn = names, description = labels)
-      data <- c(data, list(dd))
-    }
+    transpilers_env <- db[[type]]
+    fcns <- sort(names(transpilers_env))
+    if (length(fcns) == 0L) next
+    transpilers_fcn <- mget(fcns, envir = transpilers_env, inherits = FALSE)
+    labels <- vapply(transpilers_fcn, FUN = function(t) t$label, FUN.VALUE = "")
+    dd <- data.frame(type = type, fcn = fcns, description = labels)
+    data <- c(data, list(dd))
   }
   data <- Reduce(rbind, data)
   rownames(data) <- NULL
@@ -575,7 +569,10 @@ transpilers_for_package <- local({
     }
 
     db <- .db[[type]]
-    if (is.null(db)) db <- list()
+    if (is.null(db)) {
+      db <- new.env(hash = TRUE, parent = emptyenv())
+      .db[[type]] <<- db
+    }
     
     if (action == "add") {
       stopifnot(
@@ -588,7 +585,6 @@ transpilers_for_package <- local({
       fcns <- old_fcns <- db[[package]]
       fcns <- if (length(fcns) == 0) list(fcn) else c(fcns, list(fcn))
       db[[package]] <- fcns
-      .db[[type]] <<- db
       invisible(old_fcns)
     } else if (action == "get") {
       if (debug) {
@@ -619,7 +615,7 @@ transpilers_for_package <- local({
       .db
     } else if (action == "reset") {
       old_db <- db
-      db <- list()
+      db <- new.env(hash = TRUE, parent = emptyenv())
       .db[[type]] <<- db
       invisible(old_db)
     }
@@ -636,7 +632,9 @@ transpiler_packages <- function(classes = NULL) {
   for (class in names(db)) {
     set <- db[[class]]
     pkgs <- names(set)
-    transpilers <- rbind(transpilers, data.frame(class = class, package = pkgs))
+    if (length(pkgs) > 0L) {
+      transpilers <- rbind(transpilers, data.frame(class = class, package = pkgs))
+    }
   }
   transpilers
 }
