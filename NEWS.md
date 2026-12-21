@@ -19,6 +19,11 @@
 
 ## Bug Fixes
 
+ * Futurizing **BiocParallel** functions leaked option
+   `future.disposable` if the call failed or did not use `%dofuture%`,
+   and dropped the futurize options for all but the first `%dofuture%`
+   stage of multi-stage calls.
+
  * Futurizing **pbapply** and **fwb** functions with `options = list()`,
    e.g. `pblapply(xs, fcn) |> futurize(options = list())`, failed with
    `attempt to set an attribute on NULL`. Also, **future.apply** is

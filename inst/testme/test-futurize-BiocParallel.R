@@ -92,5 +92,12 @@ for (kk in seq_along(exprs)) {
   )
 }
 
+message("futurize() does not leak option 'future.disposable'")
+options(future.disposable = NULL)
+y <- BiocParallel::bplapply(1:2, identity) |> futurize()
+stopifnot(identical(y, list(1L, 2L)), is.null(getOption("future.disposable")))
+res <- try(BiocParallel::bplapply(1:2, function(x) stop("boom")) |> futurize(), silent = TRUE)
+stopifnot(inherits(res, "try-error"), is.null(getOption("future.disposable")))
+
 plan(sequential)
 } ## if (requireNamespace("BiocParallel"))
