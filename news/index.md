@@ -9,15 +9,15 @@
   `cfaList(model, dataList = dlist) |> futurize()`, and
   `lavPredict(fit, method = "EBM") |> futurize()`.
 
-- Add support for Bioconductor package **scran**, e.g.
-  `scoreMarkers(sce, groups = clusters) |> futurize()`,
-  `modelGeneVar(sce) |> futurize()`, and
-  `cyclone(sce, pairs = pairs) |> futurize()`.
-
 - Add support for CRAN package **spdep**, e.g.
   `localmoran_perm(x, lw, nsim = 999) |> futurize()`,
   `moran.mc(x, lw, nsim = 999, return_boot = TRUE) |> futurize()`, and
   `localmoran.exact(lm.obj, nb = nb) |> futurize()`.
+
+- Add support for Bioconductor package **scran**, e.g.
+  `scoreMarkers(sce, groups = clusters) |> futurize()`,
+  `modelGeneVar(sce) |> futurize()`, and
+  `cyclone(sce, pairs = pairs) |> futurize()`.
 
 ### Bug Fixes
 
@@ -41,6 +41,14 @@
   e.g. `futurize(when = FALSE)`, `futurize(FALSE)`, or
   `options(futurize.enable = FALSE)`.
 
+- RNG-misuse warnings and errors from
+  [`futurize()`](https://futurize.futureverse.org/reference/futurize.md)
+  no longer mention internal backend details (such as `future.apply`
+  iterations or `foreach() %dofuture%` chunks), and at most one
+  RNG-misuse warning is emitted per
+  [`futurize()`](https://futurize.futureverse.org/reference/futurize.md)
+  call.
+
 - Printing a futurized call wrapped in `{ ... }` or `( ... )`, e.g.
   `{ lapply(xs, fcn) } |> futurize(eval = FALSE)`, failed with
   `inherits(x, "call") is not TRUE`.
@@ -62,11 +70,6 @@
   e.g. [`scater::runPCA()`](https://rdrr.io/pkg/BiocSingular/man/runPCA.html),
   and listed `%dopar%` and `%dofuture%` for **foreach**, which cannot be
   futurized.
-
-- Futurizing **BiocParallel** functions leaked option
-  `future.disposable` if the call failed or did not use `%dofuture%`,
-  and dropped the futurize options for all but the first `%dofuture%`
-  stage of multi-stage calls.
 
 - Futurized functions in **fgsea**, **GSVA**, **Rsamtools**, **scater**,
   **scuttle**, and **sva** had incorrect default future labels.
@@ -99,6 +102,11 @@
   [`terra::predict()`](https://rspatial.github.io/terra/reference/predict.html)
   used the literal future label `"fz:terra::app-%d"` (and similar), and
   did not check for the required R (\>= 4.4.0).
+
+- Futurizing **BiocParallel** functions leaked option
+  `future.disposable` if the call failed or did not use `%dofuture%`,
+  and dropped the futurize options for all but the first `%dofuture%`
+  stage of multi-stage calls.
 
 ## Version 1.2.0
 
