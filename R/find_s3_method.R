@@ -66,7 +66,7 @@ find_s3_method <- function(fcn, fcn_name, call, envir, what = "transpile", debug
   dispatch_classes <- .class2(dispatch_obj)
 
   ## Environment where the S3 generic lives (needed when the generic's
-  ## package is not attached, e.g. pkg::generic(...) |> futurize())
+  ## package is not attached, e.g. pkg::generic(...))
   fcn_env <- environment(fcn)
   if (is.null(fcn_env) || !identical(get0(fcn_name, mode = "function", envir = fcn_env, inherits = TRUE), fcn)) {
     e <- new.env(parent = if (is.null(fcn_env)) envir else fcn_env)

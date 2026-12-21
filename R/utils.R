@@ -4,11 +4,12 @@
 comma <- function(x, sep = ", ") paste(x, collapse = sep)
 commaq <- function(x, sep = ", ") paste(sQuote(x), collapse = sep)
 
-get_namespace_version <- import_future("get_namespace_version", default = function(pkg) {
+## Avoid utils::packageVersion(), because it hits the file system each time.
+get_namespace_version <- function(pkg) {
   if (!isNamespaceLoaded(pkg)) {
     stop(sprintf("Namespace is not loaded: %s", sQuote(pkg)), call. = FALSE)
   }
   v <- getNamespaceVersion(pkg)[[1L]]
   structure(list(as.integer(strsplit(v, "[.-]")[[1L]])),
             class = c("package_version", "numeric_version"))
-})
+}
