@@ -33,7 +33,6 @@ append_transpilers_for_pvclust <- function() {
 
       transpiler <- eval(bquote(function(expr, options = NULL) {
         expr <- match.call(definition = .(fcn), call = expr)
-        expr$parallel <- NULL
         .(base_transpiler)(expr, options = options)
       }))
 

@@ -19,6 +19,11 @@
 
 ## Bug Fixes
 
+ * Futurizing `pvclust::pvclust(..., parallel = <value>)` and
+   `riskRegression::Score(..., progress.bar = <value>)` silently
+   ignored or overwrote the user-specified argument. They now produce
+   an error saying that the argument is controlled by `futurize()`.
+
  * Futurizing **BiocParallel** functions leaked option
    `future.disposable` if the call failed or did not use `%dofuture%`,
    and dropped the futurize options for all but the first `%dofuture%`
