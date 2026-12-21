@@ -19,41 +19,31 @@
 
 ## Bug Fixes
 
+ * Futurizing an S3 or S4 generic call wrapped in `{ ... }`, `local()`,
+   or `with()`, where the first argument is defined inside that
+   construct, e.g. `{ fit <- lmer(...); influence(fit) } |> futurize()`
+   or `with(models, influence(fit)) |> futurize()`, failed to identify
+   the method to dispatch to.
+
+ * Futurizing a namespace-qualified call to an S3 generic function,
+   e.g. `strucchange::breakpoints(Nile ~ 1) |> futurize()` or
+   `stars::st_apply(s, MARGIN = 1, FUN = mean) |> futurize()`, failed
+   with "Do not know how to futurize function" if the package was not
+   attached via `library()`.
+
  * `futurize()` rewrote RNG-related warnings and errors from user code
    to suggest `futurize(rng = TRUE)` even when futurization was
    disabled, e.g. `futurize(when = FALSE)`, `futurize(FALSE)`, or
    `options(futurize.enable = FALSE)`.
 
- * `futurize_supported_functions()` omitted functions that a package
-   re-exports, e.g. `scater::runPCA()`, and listed `%dopar%` and
-   `%dofuture%` for **foreach**, which cannot be futurized.
+ * Printing a futurized call wrapped in `{ ... }` or `( ... )`, e.g.
+   `{ lapply(xs, fcn) } |> futurize(eval = FALSE)`, failed with
+   `inherits(x, "call") is not TRUE`.
 
- * Futurized **partykit** and **sandwich** functions embedded a closure
-   with its enclosing environments (~580 kB) in the transpiled call.
-   It now uses a quoted function expression instead.
-
- * Futurized `terra::app()`, `terra::lapp()`, and `terra::predict()`
-   used the literal future label `"fz:terra::app-%d"` (and similar),
-   and did not check for the required R (>= 4.4.0).
-
- * Futurizing `pvclust::pvclust(..., parallel = <value>)` and
-   `riskRegression::Score(..., progress.bar = <value>)` silently
-   ignored or overwrote the user-specified argument. They now produce
-   an error saying that the argument is controlled by `futurize()`.
-
- * Futurizing **BiocParallel** functions leaked option
-   `future.disposable` if the call failed or did not use `%dofuture%`,
-   and dropped the futurize options for all but the first `%dofuture%`
-   stage of multi-stage calls.
-
- * Futurizing **pbapply** and **fwb** functions with `options = list()`,
-   e.g. `pblapply(xs, fcn) |> futurize(options = list())`, failed with
-   `attempt to set an attribute on NULL`. Also, **future.apply** is
-   now declared as a required package for these transpilers.
-
- * Futurizing `foreach(...) %:% when(...) %do% { ... }` failed with
-   `unused argument (.options.future = ...)`. The future options are
-   now added to the right-most `foreach()` call in the `%:%` chain.
+ * Futurizing a nested transpiler call wrapped in `{ ... }`, `( ... )`,
+   or another unwrappable construct, e.g.
+   `{ lapply(xs, fcn) |> progressify() } |> futurize()`, failed with
+   `call_pos == 1L are not all TRUE`.
 
  * Futurizing a wrapped call with named arguments passed before the
    wrapped expression, e.g.
@@ -62,33 +52,40 @@
    `with(expr = lapply(xs, fcn), data = df) |> futurize()`, failed to
    unwrap the expression.
 
- * Futurizing a nested transpiler call wrapped in `{ ... }`, `( ... )`,
-   or another unwrappable construct, e.g.
-   `{ lapply(xs, fcn) |> progressify() } |> futurize()`, failed with
-   `call_pos == 1L are not all TRUE`.
+ * `futurize_supported_functions()` omitted functions that a package
+   re-exports, e.g. `scater::runPCA()`, and listed `%dopar%` and
+   `%dofuture%` for **foreach**, which cannot be futurized.
 
- * Futurizing an S3 or S4 generic call wrapped in `{ ... }`, `local()`,
-   or `with()`, where the first argument is defined inside that
-   construct, e.g. `{ fit <- lmer(...); influence(fit) } |> futurize()`
-   or `with(models, influence(fit)) |> futurize()`, failed to identify
-   the method to dispatch to.
-
- * Printing a futurized call wrapped in `{ ... }` or `( ... )`, e.g.
-   `{ lapply(xs, fcn) } |> futurize(eval = FALSE)`, failed with
-   `inherits(x, "call") is not TRUE`.
-
- * Futurizing a namespace-qualified call to an S3 generic function,
-   e.g. `strucchange::breakpoints(Nile ~ 1) |> futurize()` or
-   `stars::st_apply(s, MARGIN = 1, FUN = mean) |> futurize()`, failed
-   with "Do not know how to futurize function" if the package was not
-   attached via `library()`.
+ * Futurizing **BiocParallel** functions leaked option
+   `future.disposable` if the call failed or did not use `%dofuture%`,
+   and dropped the futurize options for all but the first `%dofuture%`
+   stage of multi-stage calls.
 
  * Futurized functions in **fgsea**, **GSVA**, **Rsamtools**,
    **scater**, **scuttle**, and **sva** had incorrect default future
    labels.
+   
+ * Futurizing **fwb** and **pbapply** functions with `options = list()`,
+   e.g. `pblapply(xs, fcn) |> futurize(options = list())`, failed with
+   `attempt to set an attribute on NULL`. Also, **future.apply** is
+   now declared as a required package for these transpilers.
 
- * Package tests no longer assume that the **future.apply** or
-   **listenv** packages are installed.
+ * Futurizing `foreach(...) %:% when(...) %do% { ... }` failed with
+   `unused argument (.options.future = ...)`. The future options are
+   now added to the right-most `foreach()` call in the `%:%` chain.
+
+ * Futurized **partykit** and **sandwich** functions embedded a closure
+   with its enclosing environments (~580 kB) in the transpiled call.
+   It now uses a quoted function expression instead.
+
+ * Futurizing `pvclust::pvclust(..., parallel = <value>)` and
+   `riskRegression::Score(..., progress.bar = <value>)` silently
+   ignored or overwrote the user-specified argument. They now produce
+   an error saying that the argument is controlled by `futurize()`.
+
+ * Futurized `terra::app()`, `terra::lapp()`, and `terra::predict()`
+   used the literal future label `"fz:terra::app-%d"` (and similar),
+   and did not check for the required R (>= 4.4.0).
 
 
 # Version 1.2.0 [2026-11-23]
