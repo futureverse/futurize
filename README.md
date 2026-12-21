@@ -37,7 +37,7 @@ or debugging.
 
 Using **futurize** comes with a zero risk buy-in. If there is ever a
 parallel universe where `futurize()` suddenly stops working, setting
-`futurize <- identical` avoids rewrites while make all code to run
+`futurize <- identity` avoids rewrites while making all code run
 sequentially.
 
 
@@ -129,13 +129,13 @@ parallelization.
 | **[caret]**                | `bag()`, `gafs()`, `nearZeroVar()`, `rfe()`, `safs()`, `sbf()`, `train()`    | **[doFuture]**     |
 | **[DiceKriging]**          | `km()`                                                                       | **[doFuture]**     |
 | **[ez]**                   | `ezBoot()`, `ezPerm()`, `ezPlot2()`                                          | **[doFuture]**     |
-| **[fwb]**                  | `fwb()`, `vcovFWB()`                                                         | -                  |
+| **[fwb]**                  | `fwb()`, `vcovFWB()`                                                         | **[future.apply]** |
 | **[gamlss]**               | `add1All()`, `add1TGD()`, `drop1All()`, `drop1TGD()`, `gamlssCV()`           | -                  |
 | **[glmmTMB]**              | `profile()` for 'glmmTMB'                                                    | -                  |
 | **[glmnet]**               | `cv.glmnet()`                                                                | **[doFuture]**     |
 | **[kernelshap]**           | `kernelshap()`, `permshap()`                                                 | **[doFuture]**     |
 | **[lavaan]**               | `bootstrapLavaan()`, `cfa()`, `cfaList()`, `growth()`, `lavaan()`, `lavaanList()`, `lavBootstrap()`, `lavPredict()`, `lavSimulate()`, `sem()`, `semList()` | -                  |
-| **[lme4]**                 | `allFit()`, `bootMer()`, `influence()` and `profile()` for 'merMod'          | -                  |
+| **[lme4]**                 | `allFit()`, `bootMer()`, `influence()` and `profile()` for 'merMod'          | **[future.apply]** |
 | **[metafor]**              | `profile()`, `rstudent()`, `cooks.distance()`, `dfbetas()` for 'rma'         | -                  |
 | **[mgcv]**                 | `bam()`, `predict()` for 'bam'                                               | -                  |
 | **[mlr3]**                 | `resample()`, `benchmark()`                                                  | **[future.apply]** |
@@ -149,7 +149,7 @@ parallelization.
 | **[rugarch]**              | `arfimacv()`, `arfimadistribution()`, `arfimaroll()`, `autoarfima()`, `multifilter()`, `multifit()`, `multiforecast()`, `ugarchboot()`, `ugarchdistribution()`, `ugarchroll()` | -                  |
 | **[sandwich]**             | `vcovBS()`, `vcovJK()`                                                       | **[future.apply]** |
 | **[seriation]**            | `seriate_best()`, `seriate_rep()`                                            | **[doFuture]**     |
-| **[shapr]**                | `explain()`, `explain_forecast()`                                            | -                  |
+| **[shapr]**                | `explain()`, `explain_forecast()`                                            | **[future.apply]** |
 | **[Sim.DiffProc]**         | `MCM.sde()`                                                                  | -                  |
 | **[SimDesign]**            | `runSimulation()`, `runArraySimulation()`                                    | -                  |
 | **[spdep]**                | `EBImoran.mc()`, `geary.mc()`, `lee.mc()`, `licd_multi()`, `local_joincount_uni()`, `localC_perm()`, `localG_perm()`, `localmoran_bv()`, `localmoran_perm()`, `localmoran.exact()`, `localmoran.exact.alt()`, `localmoran.sad()`, `LOSH.mc()`, `moran_bv()`, `moran.mc()`, `nbcosts()`, `normalized.moran.mc()`, `prunecost()`, `sp.mantel.mc()` | -                  |
