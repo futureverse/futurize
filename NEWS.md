@@ -7,11 +7,6 @@
    `cfaList(model, dataList = dlist) |> futurize()`, and
    `lavPredict(fit, method = "EBM") |> futurize()`.
 
- * Add support for Bioconductor package **scran**, e.g.
-   `scoreMarkers(sce, groups = clusters) |> futurize()`,
-   `modelGeneVar(sce) |> futurize()`, and
-   `cyclone(sce, pairs = pairs) |> futurize()`.
-
  * Add support for CRAN package **spdep**, e.g.
    `localmoran_perm(x, lw, nsim = 999) |> futurize()`,
    `moran.mc(x, lw, nsim = 999, return_boot = TRUE) |> futurize()`,

@@ -133,8 +133,6 @@ navbar:
         href: articles/futurize-81-Rsamtools.html
       - text: Parallelize 'scater' functions
         href: articles/futurize-81-scater.html
-      - text: Parallelize 'scran' functions
-        href: articles/futurize-81-scran.html
       - text: Parallelize 'scuttle' functions
         href: articles/futurize-81-scuttle.html
       - text: Parallelize 'SingleCellExperiment' functions

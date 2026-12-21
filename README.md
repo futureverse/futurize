@@ -256,7 +256,6 @@ md <- vegan::mrpp(dune, Management) |> futurize()
 | **[GSVA]**                 | `gsva()`, `gsvaRanks()`, `gsvaScores()`, `spatCor()`                      | **[doFuture]**     |
 | **[Rsamtools]**            | `countBam()`, `scanBam()`                                                 | **[doFuture]**     |
 | **[scater]**               | `calculatePCA()`, `calculateTSNE()`, `calculateUMAP()`, `runPCA()`, `runTSNE()`, `runUMAP()`, `runColDataPCA()`, `nexprs()`, `getVarianceExplained()`, `plotRLE()` | **[doFuture]** |
-| **[scran]**                | `combineMarkers()`, `correlateNull()`, `correlatePairs()`, `cyclone()`, `denoisePCA()`, `findMarkers()`, `fitTrendPoisson()`, `getDenoisedPCs()`, `modelGeneCV2()`, `modelGeneCV2WithSpikes()`, `modelGeneVar()`, `modelGeneVarByPoisson()`, `modelGeneVarWithSpikes()`, `pairwiseBinom()`, `pairwiseTTests()`, `pairwiseWilcox()`, `quickCluster()`, `scoreMarkers()` | **[doFuture]** |
 | **[scuttle]**              | `calculateAverage()`, `logNormCounts()`, `normalizeCounts()`, `perCellQCMetrics()`, `perFeatureQCMetrics()`, `addPerCellQCMetrics()`, `addPerFeatureQCMetrics()`, `addPerCellQC()`, `addPerFeatureQC()`, `numDetectedAcrossCells()`, `numDetectedAcrossFeatures()`, `sumCountsAcrossCells()`, `sumCountsAcrossFeatures()`, `summarizeAssayByGroup()`, `aggregateAcrossCells()`, `aggregateAcrossFeatures()`, `librarySizeFactors()`, `computeLibraryFactors()`, `geometricSizeFactors()`, `computeGeometricFactors()`, `medianSizeFactors()`, `computeMedianFactors()`, `pooledSizeFactors()`, `computePooledFactors()`, `fitLinearModel()` | **[doFuture]** |
 | **[SingleCellExperiment]** | `applySCE()`                                                              | **[doFuture]**     |
 | **[sva]**                  | `ComBat()`, `read.degradation.matrix()`                                   | **[doFuture]**     |
@@ -281,8 +280,6 @@ es <- GSVA::gsva(GSVA::gsvaParam(expr, geneSets)) |> futurize()
 counts <- Rsamtools::countBam(bamViews) |> futurize()
 
 sce <- scater::runPCA(sce) |> futurize()
-
-markers <- scran::scoreMarkers(sce, groups = clusters) |> futurize()
 
 qc <- scuttle::perFeatureQCMetrics(sce) |> futurize()
 
@@ -352,7 +349,6 @@ install.packages("futurize", repos = c("https://futureverse-devel.r-universe.dev
 [sandwich]: https://cran.r-project.org/package=sandwich
 [Rsamtools]: https://bioconductor.org/packages/Rsamtools/
 [scater]: https://bioconductor.org/packages/scater/
-[scran]: https://bioconductor.org/packages/scran/
 [scuttle]: https://bioconductor.org/packages/scuttle/
 [SingleCellExperiment]: https://bioconductor.org/packages/SingleCellExperiment/
 [seriation]: https://cran.r-project.org/package=seriation

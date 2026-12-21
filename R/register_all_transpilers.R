@@ -64,7 +64,6 @@ register_all_transpilers <- function() {
   transpilers_for_package("futurize::add-on", package = "Rsamtools",            append_transpilers_for_Rsamtools)
   transpilers_for_package("futurize::add-on", package = "GSVA",                 append_transpilers_for_GSVA)
   transpilers_for_package("futurize::add-on", package = "scater",               append_transpilers_for_scater)
-  transpilers_for_package("futurize::add-on", package = "scran",                append_transpilers_for_scran)
   transpilers_for_package("futurize::add-on", package = "scuttle",              append_transpilers_for_scuttle)
   transpilers_for_package("futurize::add-on", package = "SingleCellExperiment", append_transpilers_for_SingleCellExperiment)
   transpilers_for_package("futurize::add-on", package = "sva",                  append_transpilers_for_sva)
