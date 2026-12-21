@@ -10,7 +10,7 @@
 |collate  |en_US.UTF-8                                                            |
 |ctype    |en_US.UTF-8                                                            |
 |tz       |America/Los_Angeles                                                    |
-|date     |2026-12-20                                                             |
+|date     |2026-12-21                                                             |
 |pandoc   |3.14 @ /wynton/home/cbi/shared/software/CBI/pandoc-3.14/bin/pandoc     |
 |quarto   |1.11.9 @ /wynton/home/cbi/shared/software/CBI/quarto-1.11.9/bin/quarto |
 
@@ -18,7 +18,7 @@
 
 |package    |old    |new        |Δ  |
 |:----------|:------|:----------|:--|
-|futurize   |1.2.0  |1.2.0-9006 |*  |
+|futurize   |1.2.0  |1.2.0-9024 |*  |
 |codetools  |0.2-20 |0.2-20     |   |
 |future     |1.83.0 |1.83.0     |   |
 |globals    |0.21.0 |0.21.0     |   |
