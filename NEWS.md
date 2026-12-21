@@ -19,6 +19,12 @@
 
 ## Bug Fixes
 
+ * Futurizing an S3 or S4 generic call wrapped in `{ ... }`, `local()`,
+   or `with()`, where the first argument is defined inside that
+   construct, e.g. `{ fit <- lmer(...); influence(fit) } |> futurize()`
+   or `with(models, influence(fit)) |> futurize()`, failed to identify
+   the method to dispatch to.
+
  * Printing a futurized call wrapped in `{ ... }` or `( ... )`, e.g.
    `{ lapply(xs, fcn) } |> futurize(eval = FALSE)`, failed with
    `inherits(x, "call") is not TRUE`.

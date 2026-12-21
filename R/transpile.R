@@ -228,9 +228,12 @@ make_deferred_dispatch_transpiler <- function(fcn_name, index) {
   list(
     label = sprintf("%s() ~> evaluate dispatch argument once, then %s()", fcn_name, .packageName),
     transpiler = function(expr, options = NULL) {
+      value <- expr[[index]]
+      if (is.symbol(value) && nzchar(as.character(value))) {
+        return(make_runtime_transpile_call(expr, options = options))
+      }
       ## e.g. '...futurize.x'
       name <- as.symbol(sprintf("...%s.x", .packageName))
-      value <- expr[[index]]
       expr[[index]] <- name
       call <- make_runtime_transpile_call(expr, options = options)
       bquote(local({
@@ -240,6 +243,25 @@ make_deferred_dispatch_transpiler <- function(fcn_name, index) {
     }
   )
 } ## make_deferred_dispatch_transpiler()
+
+
+#' Checks whether wrappers along 'call_pos' introduce a local scope or
+#' preceding statements that may define or modify the dispatch object
+#'
+#' @noRd
+has_local_scope <- function(expr, call_pos, envir) {
+  n <- length(call_pos)
+  if (n <= 1L) return(FALSE)
+  curr <- expr
+  for (kk in seq_len(n - 1L)) {
+    head_info <- parse_call(curr[[1L]], envir = envir)
+    wrapper_fcn <- head_info[["fcn"]]
+    if (identical(wrapper_fcn, base::`{`) && length(curr) > 2L) return(TRUE)
+    if (identical(wrapper_fcn, base::local) || identical(wrapper_fcn, base::with)) return(TRUE)
+    curr <- curr[[call_pos[kk]]]
+  }
+  FALSE
+} ## has_local_scope()
 
 
 #' Signals an error that an S3 or S4 method is not supported
@@ -419,10 +441,11 @@ get_transpiler <- function(expr, envir = parent.frame(), unwrap = list(), type, 
     ## full call. The full call expression including arguments is needed for
     ## match.call(), so we reconstruct it here.
     full_call <- if (length(call_pos) == 1L) expr else expr[[call_pos[-length(call_pos)]]]
+    eval_envir <- if (has_local_scope(expr, call_pos = call_pos, envir = envir)) NULL else envir
     if (is_s3_generic(fcn)) {
-      transpiler <- find_s3_method_transpiler(fcn, fcn_name, full_call, type, envir = envir, what = what, debug = debug)
+      transpiler <- find_s3_method_transpiler(fcn, fcn_name, full_call, type, envir = eval_envir, what = what, debug = debug)
     } else if (inherits(fcn, "genericFunction")) {
-      transpiler <- find_s4_method_transpiler(fcn, fcn_name, full_call, type, envir = envir, what = what, debug = debug)
+      transpiler <- find_s4_method_transpiler(fcn, fcn_name, full_call, type, envir = eval_envir, what = what, debug = debug)
     } else {
       transpiler <- NULL
     }

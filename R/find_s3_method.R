@@ -8,7 +8,8 @@
 #' @param call The S3 function call, which includes the dispatch object.
 #'
 #' @param envir The environment in which the dispatch object should be
-#' resolved.
+#' resolved, or NULL if identification of the method must be deferred
+#' until run time.
 #'
 #' @param what A character string used in error messages describing what
 #' type of transpiler is used.
@@ -46,7 +47,7 @@ find_s3_method <- function(fcn, fcn_name, call, envir, what = "transpile", debug
   ## safe, the transpiler will defer identification of the method until
   ## run time, when the dispatch argument is evaluated once and
   ## assigned to a variable
-  if (!is_safe_dispatch_expr(dispatch_expr, envir = envir)) {
+  if (is.null(envir) || !is_safe_dispatch_expr(dispatch_expr, envir = envir)) {
     index <- dispatch_arg_index(fcn, call = call, dispatch_arg_name = dispatch_arg_name)
     if (!is.null(index)) return(list(deferred = TRUE, index = index))
     stop_dispatch_argument_not_variable(call, dispatch_expr = dispatch_expr, fcn_name = fcn_name, type = "S3", what = what)

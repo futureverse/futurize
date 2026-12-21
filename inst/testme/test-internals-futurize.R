@@ -199,6 +199,18 @@ stopifnot(
   res$class == "myClass"
 )
 
+## Deferred dispatch when envir = NULL (e.g. inside multi-statement { ... },
+## local(), or with())
+res <- find_s3_method(
+  fcn = print, fcn_name = "print",
+  call = quote(print(not_yet_created)), envir = NULL
+)
+stopifnot(
+  is.list(res),
+  isTRUE(res$deferred),
+  identical(res$index, 2L)
+)
+
 
 message("*** append_call_arguments()")
 call <- quote(my_fcn(x, y))
