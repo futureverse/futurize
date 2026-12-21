@@ -19,6 +19,11 @@
 
 ## Bug Fixes
 
+ * Futurizing **pbapply** and **fwb** functions with `options = list()`,
+   e.g. `pblapply(xs, fcn) |> futurize(options = list())`, failed with
+   `attempt to set an attribute on NULL`. Also, **future.apply** is
+   now declared as a required package for these transpilers.
+
  * Futurizing `foreach(...) %:% when(...) %do% { ... }` failed with
    `unused argument (.options.future = ...)`. The future options are
    now added to the right-most `foreach()` call in the `%:%` chain.
