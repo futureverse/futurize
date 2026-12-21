@@ -19,6 +19,10 @@
 
 ## Bug Fixes
 
+ * Futurizing `foreach(...) %:% when(...) %do% { ... }` failed with
+   `unused argument (.options.future = ...)`. The future options are
+   now added to the right-most `foreach()` call in the `%:%` chain.
+
  * Futurizing a wrapped call with named arguments passed before the
    wrapped expression, e.g.
    `withCallingHandlers(warning = handler, lapply(xs, fcn)) |> futurize()`,
