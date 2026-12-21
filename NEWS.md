@@ -19,6 +19,10 @@
 
 ## Bug Fixes
 
+ * Futurized **partykit** and **sandwich** functions embedded a closure
+   with its enclosing environments (~580 kB) in the transpiled call.
+   It now uses a quoted function expression instead.
+
  * Futurized `terra::app()`, `terra::lapp()`, and `terra::predict()`
    used the literal future label `"fz:terra::app-%d"` (and similar),
    and did not check for the required R (>= 4.4.0).

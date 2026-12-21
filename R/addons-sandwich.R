@@ -15,9 +15,9 @@ append_transpilers_for_sandwich <- function() {
             future.label = sprintf("fz:sandwich::%s-%%d", name)
           ),
           args = list(
-            applyfun = function(...) {
+            applyfun = quote(function(...) {
               future.apply::future_lapply(...)
-            }
+            })
           )
         ) ## make_futurize_for_future.apply()
       )

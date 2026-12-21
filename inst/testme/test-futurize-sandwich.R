@@ -39,5 +39,20 @@ stopifnot(
   all(dim(vcov_jk) == c(2, 2))
 )
 
+message("The transpiled call does not embed a closure")
+call <- sandwich::vcovBS(fm, R = 5L) |> futurize(eval = FALSE)
+applyfun <- local({
+  findfun <- function(x) {
+    if (is.call(x) && "applyfun" %in% names(x)) return(x[["applyfun"]])
+    if (is.call(x) || is.expression(x)) for (e in as.list(x)) {
+      res <- findfun(e)
+      if (!is.null(res)) return(res)
+    }
+    NULL
+  }
+  findfun(call)
+})
+stopifnot(is.call(applyfun), !is.function(applyfun))
+
 plan(sequential)
 }
