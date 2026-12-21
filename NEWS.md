@@ -19,6 +19,13 @@
 
 ## Bug Fixes
 
+ * Futurizing a wrapped call with named arguments passed before the
+   wrapped expression, e.g.
+   `withCallingHandlers(warning = handler, lapply(xs, fcn)) |> futurize()`,
+   `local(envir = env, lapply(xs, fcn)) |> futurize()`, or
+   `with(expr = lapply(xs, fcn), data = df) |> futurize()`, failed to
+   unwrap the expression.
+
  * Futurizing a nested transpiler call wrapped in `{ ... }`, `( ... )`,
    or another unwrappable construct, e.g.
    `{ lapply(xs, fcn) |> progressify() } |> futurize()`, failed with
