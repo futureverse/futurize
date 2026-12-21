@@ -1,38 +1,37 @@
 # Platform
 
-|field    |value                                                                    |
-|:--------|:------------------------------------------------------------------------|
-|version  |R version 4.6.1 (2026-06-24)                                             |
-|os       |Rocky Linux 8.10 (Green Obsidian)                                        |
-|system   |x86_64, linux-gnu                                                        |
-|ui       |X11                                                                      |
-|language |(EN)                                                                     |
-|collate  |en_US.UTF-8                                                              |
-|ctype    |en_US.UTF-8                                                              |
-|tz       |America/Los_Angeles                                                      |
-|date     |2026-11-22                                                               |
-|pandoc   |3.11 @ /wynton/home/cbi/shared/software/CBI/pandoc-3.11/bin/pandoc       |
-|quarto   |1.10.18 @ /wynton/home/cbi/shared/software/CBI/quarto-1.10.18/bin/quarto |
+|field    |value                                                                  |
+|:--------|:----------------------------------------------------------------------|
+|version  |R version 4.6.2 (2026-10-29)                                           |
+|os       |Rocky Linux 8.10 (Green Obsidian)                                      |
+|system   |x86_64, linux-gnu                                                      |
+|ui       |X11                                                                    |
+|language |(EN)                                                                   |
+|collate  |en_US.UTF-8                                                            |
+|ctype    |en_US.UTF-8                                                            |
+|tz       |America/Los_Angeles                                                    |
+|date     |2026-12-20                                                             |
+|pandoc   |3.14 @ /wynton/home/cbi/shared/software/CBI/pandoc-3.14/bin/pandoc     |
+|quarto   |1.11.9 @ /wynton/home/cbi/shared/software/CBI/quarto-1.11.9/bin/quarto |
 
 # Dependencies
 
 |package    |old    |new        |Δ  |
 |:----------|:------|:----------|:--|
-|futurize   |1.1.0  |1.1.0-9013 |*  |
+|futurize   |1.2.0  |1.2.0-9006 |*  |
 |codetools  |0.2-20 |0.2-20     |   |
-|future     |1.82.0 |1.82.0     |   |
-|globals    |0.20.0 |0.20.0     |   |
-|listenv    |1.1.0  |1.1.0      |   |
+|future     |1.83.0 |1.83.0     |   |
+|globals    |0.21.0 |0.21.0     |   |
+|listenv    |1.2.0  |1.2.0      |   |
 |parallelly |1.50.0 |1.50.0     |   |
 
 # Revdeps
 
-## Failed to check (2)
+## Failed to check (1)
 
 |package  |version |error |warning |note |
 |:--------|:-------|:-----|:-------|:----|
 |[marcxmlr](failures.md#marcxmlr)|0.5.0   |1     |        |     |
-|xmlrectr |?       |      |        |     |
 
 ## All (6)
 
@@ -41,7 +40,7 @@
 |futureverse  |0.3.0   |      |        |     |
 |fwb          |1.0.0   |      |        |     |
 |[marcxmlr](failures.md#marcxmlr)|0.5.0   |1     |        |     |
-|progressify  |0.4.0   |      |        |     |
+|progressify  |0.5.0   |      |        |     |
 |summarisebig |0.1.0   |      |        |     |
-|xmlrectr     |?       |      |        |     |
+|xmlrectr     |0.1.0   |      |        |     |
 
