@@ -19,6 +19,10 @@
 
 ## Bug Fixes
 
+ * Futurized `terra::app()`, `terra::lapp()`, and `terra::predict()`
+   used the literal future label `"fz:terra::app-%d"` (and similar),
+   and did not check for the required R (>= 4.4.0).
+
  * Futurizing `pvclust::pvclust(..., parallel = <value>)` and
    `riskRegression::Score(..., progress.bar = <value>)` silently
    ignored or overwrote the user-specified argument. They now produce
