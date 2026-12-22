@@ -53,10 +53,14 @@ futurize_supported_functions <- function(package) {
       activators <- db[[class]][[pkg]]
       lapply(activators, FUN = function(activator) activator())
     })
-    transpilers <- get_transpilers(class)
-    transpilers <- transpilers[names(transpilers) == package]
-    names <- lapply(transpilers, FUN = names)
-    names <- unlist(names, use.names = FALSE)
+    transpilers <- get_transpilers(class)[[package]]
+    if (is.null(transpilers)) return(character(0L))
+    ## Drop stubs that are registered only to give an informative error
+    fcns <- names(transpilers)
+    keep <- vapply(fcns, FUN.VALUE = NA, FUN = function(fcn) {
+      !isFALSE(transpilers[[fcn]][["supported"]])
+    })
+    names <- fcns[keep]
     names <- unique(sort(names))
     names
   })
@@ -64,7 +68,8 @@ futurize_supported_functions <- function(package) {
 
   ns <- getNamespace(package)
   keep <- vapply(fcns, FUN.VALUE = FALSE, FUN = function(fcn) {
-    exists(fcn, mode = "function", envir = ns, inherits = FALSE)
+    exists(fcn, mode = "function", envir = ns, inherits = FALSE) ||
+      fcn %in% getNamespaceExports(ns)
   })
   fcns <- fcns[keep]
 

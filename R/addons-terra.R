@@ -29,8 +29,8 @@ append_transpilers_for_terra <- function() {
         args = list(cores = "future")
       )
       transpiler <- function(expr, options = NULL) {
-        if (utils::packageVersion("terra") < "1.9.25") {
-          stop(sprintf("You are running terra %s, but futurization of 'terra' functions requires terra (>= 1.9-25)", utils::packageVersion("terra")))
+        if (get_namespace_version("terra") < "1.9.25") {
+          stop(sprintf("You are running terra %s, but futurization of 'terra' functions requires terra (>= 1.9-25)", get_namespace_version("terra")))
         }
         inner(expr, options = options)
       }
@@ -42,15 +42,22 @@ append_transpilers_for_terra <- function() {
     } else if (name %in% c("app", "lapp", "predict")) {
       ## app(), lapp(), and predict() accept argument 'cores', which
       ## takes any parallel 'cluster' object.
+      inner <- make_futurize_for_makeClusterFuture(
+        args = list(cores = quote(cl)),
+        defaults = list(
+          seed = TRUE,
+          label = sprintf("fz:terra::%s", name)
+        )
+      )
+      transpiler <- function(expr, options = NULL) {
+        if (getRversion() < "4.4.0") {
+          stop(sprintf("You are running R %s, but futurization of 'terra' function %s() requires R (>= 4.4.0)", getRversion(), name))
+        }
+        inner(expr, options = options)
+      }
       list(
         label = sprintf("terra::%s() ~> terra::%s(..., cores = cl)", name, name),
-        transpiler = make_futurize_for_makeClusterFuture(
-          args = list(cores = quote(cl)),
-          defaults = list(
-            seed = TRUE,
-            label = sprintf("fz:terra::%s-%%d", name)
-          )
-        )
+        transpiler = transpiler
       )
     }
   })

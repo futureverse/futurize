@@ -27,11 +27,17 @@ fit_truth <- pvclust(mtcars, nboot = 10L, parallel = FALSE)
 print(fit_truth)
 
 set.seed(42)
-fit <- pvclust(mtcars, nboot = 10L, parallel = FALSE) |> futurize_and_verify()
+fit <- pvclust(mtcars, nboot = 10L) |> futurize_and_verify()
 print(fit)
 
 stopifnot(inherits(fit, "pvclust"))
 stopifnot(length(fit$edges) == length(fit_truth$edges))
+
+message("pvclust(..., parallel = 4L) is controlled by futurize()")
+res <- tryCatch({
+  pvclust(mtcars, nboot = 10L, parallel = 4L) |> futurize(eval = FALSE)
+}, error = identity)
+stopifnot(inherits(res, "error"), grepl("parallel", conditionMessage(res)))
 
 message("pvclust() ... done")
 

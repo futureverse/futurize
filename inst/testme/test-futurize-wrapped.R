@@ -135,5 +135,35 @@ stopifnot(
 y <- { withCallingHandlers(lapply(1, identity), warning = identity) } |> futurize_and_verify()
 stopifnot(identical(y, truth))
 
+## Wrapped calls with reordered named arguments
+y <- withCallingHandlers(warning = identity, lapply(1, identity)) |> futurize_and_verify()
+stopifnot(identical(y, truth))
+
+y <- with(expr = lapply(a, identity), data = data) |> futurize_and_verify()
+stopifnot(identical(y, truth_with))
+
+e <- new.env()
+y <- local(envir = e, { lapply(1:3, identity) }) |> futurize_and_verify()
+stopifnot(identical(y, truth4))
+
+y <- suppressWarnings(classes = "warning", { lapply(1:3, identity) }) |> futurize_and_verify()
+stopifnot(identical(y, truth6))
+
+y <- suppressMessages(classes = "message", { lapply(1:3, identity) }) |> futurize_and_verify()
+stopifnot(identical(y, truth6))
+
+## Nested transpiler wrapped in { ... }, ( ... ), local(), suppressMessages()
+y <- { lapply(1, identity) |> futurize(when = FALSE) } |> futurize_and_verify()
+stopifnot(identical(y, truth))
+
+y <- ( lapply(1, identity) |> futurize(when = FALSE) ) |> futurize_and_verify()
+stopifnot(identical(y, truth))
+
+y <- suppressMessages({
+  x <- truth2
+  (lapply(x, identity) |> futurize(when = FALSE))
+}) |> futurize_and_verify()
+stopifnot(identical(y, truth2))
+
 plan(sequential)
 } ## if (requireNamespace("future.apply"))

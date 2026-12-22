@@ -11,6 +11,8 @@
 #'
 #' @noRd
 make_futurize_for_makeClusterFuture <- function(defaults = list(), args = list(), template = NULL) {
+  force(defaults)
+  force(args)
   if (is.null(template)) {
     template <- bquote_compile(
       local({

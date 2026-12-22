@@ -24,11 +24,9 @@ append_transpilers_for_riskRegression <- function() {
       label = sprintf("fz:riskRegression::%s-%%d", .(NAME))
     )
     expr <- append_call_arguments(expr,
-      parallel = "as.registered"
+      parallel = "as.registered",
+      progress.bar = NULL
     )
-    ## NOTE: We cannot use append_call_arguments() for progress.bar,
-    ## because c() drops NULL elements
-    expr["progress.bar"] <- list(NULL)
 
     opts <- make_options_for_doFuture(options, defaults = defaults, wrap = FALSE)
     bquote_apply(template,

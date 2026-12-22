@@ -62,6 +62,10 @@ if (requireNamespace("terra") && requireNamespace("future.apply")) {
 
   result_truth4 <- app(r3, fun = function(v) sum(v))
   result4 <- app(r3, fun = function(v) sum(v)) |> futurize_and_verify()
+
+  ## The future label must not contain an unexpanded '%d'
+  code <- paste(deparse(app(r3, fun = function(v) sum(v)) |> futurize(eval = FALSE)), collapse = " ")
+  stopifnot(grepl("fz:terra::app", code, fixed = TRUE), !grepl("%d", code, fixed = TRUE))
   stopifnot(all.equal(result4, result_truth4))
 
   result_truth5 <- lapp(r3, fun = function(a, b) a + b)

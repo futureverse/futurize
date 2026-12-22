@@ -88,5 +88,9 @@ for (kk in seq_along(exprs)) {
   )
 }
 
+message("futurize(options = list())")
+y <- pblapply(1:2, identity) |> futurize(options = list())
+stopifnot(identical(y, list(1L, 2L)))
+
 plan(sequential)
 } ## if (requireNamespace("pbapply") && requireNamespace("future.apply"))

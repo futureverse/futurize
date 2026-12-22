@@ -7,20 +7,22 @@
 #
 append_transpilers_for_BiocParallel <- function() {
   template_stdout <- bquote_compile(
-    with(doFuture::registerDoFuture(flavor = "%dofuture%"), {
-      ## This will be automatically removed by doFuture
-      options(future.disposable = .(OPTS))
+    with(doFuture::registerDoFuture(flavor = "%dofuture%"), local({
+      ## Keep for all %dofuture% stages; always reset on exit
+      options(future.disposable = structure(.(OPTS), dispose = FALSE))
+      on.exit(options(future.disposable = NULL))
       .(EXPR)
-    })
+    }))
   )
 
   ## WORKAROUNDS for BiocParallel
   ## https://github.com/Bioconductor/BiocParallel/issues/276
   ## https://github.com/Bioconductor/BiocParallel/issues/277
   template_no_stdout <- bquote_compile(
-    with(doFuture::registerDoFuture(flavor = "%dofuture%"), {
-      ## This will be automatically removed by doFuture
-      options(future.disposable = .(OPTS))
+    with(doFuture::registerDoFuture(flavor = "%dofuture%"), local({
+      ## Keep for all %dofuture% stages; always reset on exit
+      options(future.disposable = structure(.(OPTS), dispose = FALSE))
+      on.exit(options(future.disposable = NULL))
       ...futurize.result <- tryCatch({
         ...futurize.nullcon <- file(nullfile(), open = "w")
         sink(file = ...futurize.nullcon, type = "output")
@@ -36,7 +38,7 @@ append_transpilers_for_BiocParallel <- function() {
       } else {
         invisible(...futurize.result[["value"]])
       }
-    })
+    }))
   )
 
   template2 <- bquote_compile(function(expr, options = NULL) {

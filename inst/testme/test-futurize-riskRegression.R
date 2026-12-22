@@ -48,5 +48,13 @@ sc2 <- Score(list("CSC" = fit_model()), data = d,
 print(sc2)
 stopifnot(n_fits == 1L)
 
+message("Score(..., progress.bar = ) is controlled by futurize()")
+res <- tryCatch({
+  Score(list("CSC" = fit_model()), data = d,
+        formula = Hist(time, event) ~ 1,
+        times = 5, progress.bar = "text") |> futurize()
+}, error = identity)
+stopifnot(inherits(res, "error"), grepl("progress.bar", conditionMessage(res)))
+
 plan(sequential)
 } ## if (requireNamespace("riskRegression"))

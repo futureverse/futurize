@@ -7,6 +7,8 @@
 #'
 #' @noRd
 make_futurize_for_doFuture <- function(defaults = list(), args = list(), template = NULL) {
+  force(defaults)
+  force(args)
   if (is.null(template)) {
     template <- bquote_compile(
       with(doFuture::registerDoFuture(flavor = "%dofuture%"),

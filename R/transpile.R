@@ -82,6 +82,8 @@ transpile <- local({
       if (!inherits(transpile, "transpiler")) break
   
       ## 1c. Generate transpiled expression of nested transpiler
+      call_pos <- transpiler[["call_pos"]]
+      inner_pos <- call_pos[-length(call_pos)]
       expr <- local({
         if (debug) {
           mdebug_push("Apply nested transpiler ...")
@@ -91,10 +93,16 @@ transpile <- local({
           })
           mprint(expr)
         }
-        parts <- as.list(expr)
+        target <- if (length(inner_pos) == 0L) expr else expr[[inner_pos]]
+        parts <- as.list(target)
         parts$eval <- FALSE
         expr2 <- as.call(parts)
-        expr <- eval(expr2, envir = envir)
+        target <- eval(expr2, envir = envir)
+        if (length(inner_pos) == 0L) {
+          expr <- target
+        } else {
+          expr[[inner_pos]] <- target
+        }
         expr
       })
     }
@@ -228,9 +236,12 @@ make_deferred_dispatch_transpiler <- function(fcn_name, index) {
   list(
     label = sprintf("%s() ~> evaluate dispatch argument once, then %s()", fcn_name, .packageName),
     transpiler = function(expr, options = NULL) {
+      value <- expr[[index]]
+      if (is.symbol(value) && nzchar(as.character(value))) {
+        return(make_runtime_transpile_call(expr, options = options))
+      }
       ## e.g. '...futurize.x'
       name <- as.symbol(sprintf("...%s.x", .packageName))
-      value <- expr[[index]]
       expr[[index]] <- name
       call <- make_runtime_transpile_call(expr, options = options)
       bquote(local({
@@ -240,6 +251,25 @@ make_deferred_dispatch_transpiler <- function(fcn_name, index) {
     }
   )
 } ## make_deferred_dispatch_transpiler()
+
+
+#' Checks whether wrappers along 'call_pos' introduce a local scope or
+#' preceding statements that may define or modify the dispatch object
+#'
+#' @noRd
+has_local_scope <- function(expr, call_pos, envir) {
+  n <- length(call_pos)
+  if (n <= 1L) return(FALSE)
+  curr <- expr
+  for (kk in seq_len(n - 1L)) {
+    head_info <- parse_call(curr[[1L]], envir = envir)
+    wrapper_fcn <- head_info[["fcn"]]
+    if (identical(wrapper_fcn, base::`{`) && length(curr) > 2L) return(TRUE)
+    if (identical(wrapper_fcn, base::local) || identical(wrapper_fcn, base::with)) return(TRUE)
+    curr <- curr[[call_pos[kk]]]
+  }
+  FALSE
+} ## has_local_scope()
 
 
 #' Signals an error that an S3 or S4 method is not supported
@@ -333,10 +363,9 @@ get_transpiler <- function(expr, envir = parent.frame(), unwrap = list(), type, 
     }
     transpiler <- list(
       label      = fcn_name,
-      transpiler = fcn
+      transpiler = fcn,
+      call_pos   = call_pos
     )
-
-    stopifnot(call_pos == 1L)
     return(transpiler)
   }
 
@@ -413,16 +442,18 @@ get_transpiler <- function(expr, envir = parent.frame(), unwrap = list(), type, 
   }
   
   ## Is there a registered transpiler for the function?
-  if (is.null(transpilers) || ! fcn_name %in% names(transpilers)) {
+  transpiler <- if (is.null(transpilers)) NULL else transpilers[[fcn_name]]
+  if (is.null(transpiler)) {
     ## Fallback: S3 generic dispatching to a method in another package
     ## Note: 'call' is expr[[call_pos]] = the function head symbol, not the
     ## full call. The full call expression including arguments is needed for
     ## match.call(), so we reconstruct it here.
     full_call <- if (length(call_pos) == 1L) expr else expr[[call_pos[-length(call_pos)]]]
+    eval_envir <- if (has_local_scope(expr, call_pos = call_pos, envir = envir)) NULL else envir
     if (is_s3_generic(fcn)) {
-      transpiler <- find_s3_method_transpiler(fcn, fcn_name, full_call, type, envir = envir, what = what, debug = debug)
+      transpiler <- find_s3_method_transpiler(fcn, fcn_name, full_call, type, envir = eval_envir, what = what, debug = debug)
     } else if (inherits(fcn, "genericFunction")) {
-      transpiler <- find_s4_method_transpiler(fcn, fcn_name, full_call, type, envir = envir, what = what, debug = debug)
+      transpiler <- find_s4_method_transpiler(fcn, fcn_name, full_call, type, envir = eval_envir, what = what, debug = debug)
     } else {
       transpiler <- NULL
     }
@@ -436,8 +467,6 @@ get_transpiler <- function(expr, envir = parent.frame(), unwrap = list(), type, 
       }
       stop_with_version(sprintf("Do not know how to %s function: %s()", what, deparse(call)))
     }
-  } else {
-    transpiler <- transpilers[[fcn_name]]
   }
   if (debug) {
     stopifnot(is.list(transpiler), "label" %in% names(transpiler), "transpiler" %in% names(transpiler))
@@ -484,14 +513,22 @@ get_transpilers <- function(type) {
 append_transpilers <- function(type, ...) {
   transpiler_db <- .env[["transpiler_db"]]
   transpilers <- transpiler_db[[type]]
-  if (is.null(transpilers)) transpilers <- list()
+  if (is.null(transpilers)) {
+    transpilers <- new.env(hash = TRUE, parent = emptyenv())
+    transpiler_db[[type]] <- transpilers
+    .env[["transpiler_db"]] <- transpiler_db
+  }
 
   ## Add new, or replace existing, transpiler sets per package
   sets <- c(...)
-  for (name in names(sets)) transpilers[name] <- sets[name]
-
-  transpiler_db[[type]] <- transpilers
-  .env[["transpiler_db"]] <- transpiler_db
+  for (name in names(sets)) {
+    pkg_set <- sets[[name]]
+    pkg_env <- new.env(hash = TRUE, parent = emptyenv())
+    if (length(pkg_set) > 0L) {
+      list2env(pkg_set, envir = pkg_env)
+    }
+    transpilers[[name]] <- pkg_env
+  }
 }
 
 
@@ -499,33 +536,19 @@ list_transpilers <- function(pattern = NULL, class) {
   data <- list()
   transpiler_db <- .env[["transpiler_db"]]
   db <- transpiler_db[[class]]
-  if (is.null(db)) db <- list()
+  if (is.null(db)) return(NULL)
   types <- names(db)
   if (!is.null(pattern)) {
     types <- grep(pattern, types, value = TRUE)
   }
   for (type in types) {
-    transpilers <- db[[type]]
-    fcns <- unique(names(transpilers))
-    for (fcn in fcns) {
-      idxs <- which(fcn == names(transpilers))
-      if (length(idxs) == 1) {
-        transpilers_fcn <- transpilers[idxs]
-      } else {
-        ## length(idxs) > 1 should not happen, but in case ...
-        transpilers_fcn <- list()
-        for (idx in idxs) {
-          transpilers_fcn <- c(transpilers_fcn, transpilers[idx])
-        }
-        drop <- duplicated(names(transpilers_fcn), fromLast = TRUE)
-        transpilers_fcn <- transpilers_fcn[!drop]
-      }
-      transpilers_fcn <- transpilers_fcn[order(names(transpilers_fcn))]
-      names <- names(transpilers_fcn)
-      labels <- vapply(transpilers_fcn, FUN = function(t) t$label, FUN.VALUE = "")
-      dd <- data.frame(type = type, fcn = names, description = labels)
-      data <- c(data, list(dd))
-    }
+    transpilers_env <- db[[type]]
+    fcns <- sort(names(transpilers_env))
+    if (length(fcns) == 0L) next
+    transpilers_fcn <- mget(fcns, envir = transpilers_env, inherits = FALSE)
+    labels <- vapply(transpilers_fcn, FUN = function(t) t$label, FUN.VALUE = "")
+    dd <- data.frame(type = type, fcn = fcns, description = labels)
+    data <- c(data, list(dd))
   }
   data <- Reduce(rbind, data)
   rownames(data) <- NULL
@@ -546,7 +569,10 @@ transpilers_for_package <- local({
     }
 
     db <- .db[[type]]
-    if (is.null(db)) db <- list()
+    if (is.null(db)) {
+      db <- new.env(hash = TRUE, parent = emptyenv())
+      .db[[type]] <<- db
+    }
     
     if (action == "add") {
       stopifnot(
@@ -559,7 +585,6 @@ transpilers_for_package <- local({
       fcns <- old_fcns <- db[[package]]
       fcns <- if (length(fcns) == 0) list(fcn) else c(fcns, list(fcn))
       db[[package]] <- fcns
-      .db[[type]] <<- db
       invisible(old_fcns)
     } else if (action == "get") {
       if (debug) {
@@ -590,7 +615,7 @@ transpilers_for_package <- local({
       .db
     } else if (action == "reset") {
       old_db <- db
-      db <- list()
+      db <- new.env(hash = TRUE, parent = emptyenv())
       .db[[type]] <<- db
       invisible(old_db)
     }
@@ -607,7 +632,9 @@ transpiler_packages <- function(classes = NULL) {
   for (class in names(db)) {
     set <- db[[class]]
     pkgs <- names(set)
-    transpilers <- rbind(transpilers, data.frame(class = class, package = pkgs))
+    if (length(pkgs) > 0L) {
+      transpilers <- rbind(transpilers, data.frame(class = class, package = pkgs))
+    }
   }
   transpilers
 }

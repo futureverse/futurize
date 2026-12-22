@@ -56,6 +56,34 @@ if (utils::packageVersion("lme4") >= "2.0.1") {
   
   message("Comparing results:")
   stopifnot(all.equal(inf, inf_truth))
+
+  message("Futurized S3 generic dispatch inside { ... }, local(), and with():")
+  inf_brace <- {
+    fm_brace <- lmer(Reaction ~ Days + (Days | Subject), data = sleepstudy_sub)
+    influence(fm_brace, groups = "Subject")
+  } |> futurize_and_verify()
+  stopifnot(all.equal(inf_brace, inf_truth))
+
+  ## Also when an outer variable of a different class is shadowed inside { ... }
+  inf_shadow <- local({
+    fm_shadow <- lm(dist ~ speed, data = cars)
+    {
+      fm_shadow <- lmer(Reaction ~ Days + (Days | Subject), data = sleepstudy_sub)
+      influence(fm_shadow, groups = "Subject")
+    } |> futurize_and_verify()
+  })
+  stopifnot(all.equal(inf_shadow, inf_truth))
+
+  inf_local <- local({
+    fm_local <- lmer(Reaction ~ Days + (Days | Subject), data = sleepstudy_sub)
+    influence(fm_local, groups = "Subject")
+  }) |> futurize_and_verify()
+  stopifnot(all.equal(inf_local, inf_truth))
+
+  inf_with <- with(list(fm_with = fm1), {
+    influence(fm_with, groups = "Subject")
+  }) |> futurize_and_verify()
+  stopifnot(all.equal(inf_with, inf_truth))
 }
 
 if (utils::packageVersion("lme4") >= "2.0-6") {

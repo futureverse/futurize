@@ -9,6 +9,9 @@
 #'
 #' @noRd
 make_futurize_for_future.apply <- function(defaults = list(), args = list(), template = NULL, fcn = future.apply::future_lapply) {
+  force(defaults)
+  force(args)
+  if (!missing(fcn)) force(fcn)
   if (is.null(template)) {
     template <- bquote_compile(
      local({

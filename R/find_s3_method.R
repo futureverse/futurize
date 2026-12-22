@@ -8,7 +8,8 @@
 #' @param call The S3 function call, which includes the dispatch object.
 #'
 #' @param envir The environment in which the dispatch object should be
-#' resolved.
+#' resolved, or NULL if identification of the method must be deferred
+#' until run time.
 #'
 #' @param what A character string used in error messages describing what
 #' type of transpiler is used.
@@ -46,7 +47,7 @@ find_s3_method <- function(fcn, fcn_name, call, envir, what = "transpile", debug
   ## safe, the transpiler will defer identification of the method until
   ## run time, when the dispatch argument is evaluated once and
   ## assigned to a variable
-  if (!is_safe_dispatch_expr(dispatch_expr, envir = envir)) {
+  if (is.null(envir) || !is_safe_dispatch_expr(dispatch_expr, envir = envir)) {
     index <- dispatch_arg_index(fcn, call = call, dispatch_arg_name = dispatch_arg_name)
     if (!is.null(index)) return(list(deferred = TRUE, index = index))
     stop_dispatch_argument_not_variable(call, dispatch_expr = dispatch_expr, fcn_name = fcn_name, type = "S3", what = what)
@@ -64,11 +65,25 @@ find_s3_method <- function(fcn, fcn_name, call, envir, what = "transpile", debug
   ## Example: class(lmerMod_obj) = "lmerMod", but .class2() = c("lmerMod", "merMod")
   dispatch_classes <- .class2(dispatch_obj)
 
+  ## Environment where the S3 generic lives (needed when the generic's
+  ## package is not attached, e.g. pkg::generic(...))
+  fcn_env <- environment(fcn)
+  if (is.null(fcn_env) || !identical(get0(fcn_name, mode = "function", envir = fcn_env, inherits = TRUE), fcn)) {
+    e <- new.env(parent = if (is.null(fcn_env)) envir else fcn_env)
+    e[[fcn_name]] <- fcn
+    fcn_env <- e
+  }
+
   ## Walk the class hierarchy to find a dispatched S3 method
+  check_caller_env <- !identical(fcn_env, envir) &&
+    identical(get0(fcn_name, mode = "function", envir = envir, inherits = TRUE), fcn)
   method <- NULL
   dispatch_class <- NULL
   for (cls in dispatch_classes) {
-    m <- getS3method(fcn_name, cls, optional = TRUE)
+    m <- getS3method(fcn_name, cls, optional = TRUE, envir = fcn_env)
+    if (is.null(m) && check_caller_env) {
+      m <- getS3method(fcn_name, cls, optional = TRUE, envir = envir)
+    }
     if (!is.null(m)) {
       method <- m
       dispatch_class <- cls

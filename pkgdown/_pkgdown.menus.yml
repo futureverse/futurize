@@ -38,6 +38,8 @@ articles-cran:
     href: articles/futurize-81-glmmTMB.html
   - text: Parallelize 'kernelshap' functions
     href: articles/futurize-81-kernelshap.html
+  - text: Parallelize 'lavaan' functions
+    href: articles/futurize-81-lavaan.html
   - text: Parallelize 'lme4' functions
     href: articles/futurize-81-lme4.html
   - text: Parallelize 'metafor' functions
@@ -72,6 +74,8 @@ articles-cran:
     href: articles/futurize-81-Sim.DiffProc.html
   - text: Parallelize 'SimDesign' functions
     href: articles/futurize-81-SimDesign.html
+  - text: Parallelize 'spdep' functions
+    href: articles/futurize-81-spdep.html
   - text: Parallelize 'stars' functions
     href: articles/futurize-81-stars.html
   - text: Parallelize 'strucchange' functions

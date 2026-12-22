@@ -31,7 +31,9 @@ append_transpilers_for_pbapply <- function() {
       options$stdout <- FALSE
     }
     if (!"conditions" %in% specified) {
-      options$conditions <- structure(options$conditions,
+      conditions <- options$conditions
+      if (is.null(conditions)) conditions <- "condition"
+      options$conditions <- structure(conditions,
                                exclude = c("message", "warning"))
     }
 
@@ -56,5 +58,5 @@ append_transpilers_for_pbapply <- function() {
   append_transpilers("futurize::add-on", transpilers)
 
   ## Return required packages
-  c("pbapply")
+  c("pbapply", "future.apply")
 }

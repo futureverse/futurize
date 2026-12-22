@@ -16,13 +16,37 @@ append_transpilers_for_doFuture <- function() {
   }))
   
   ## All foreach() calls in a, possibly nested, foreach() %:% foreach() chain
+  is_call_to <- function(call, name) {
+    is.call(call) &&
+      (identical(call[[1]], as.symbol(name)) ||
+       identical(call[[1]], call("::", as.symbol("foreach"), as.symbol(name))))
+  }
+
   foreach_calls <- function(call) {
-    if (is.call(call) &&
-        (identical(call[[1]], as.symbol("%:%")) ||
-         identical(call[[1]], quote(foreach::`%:%`)))) {
+    if (is_call_to(call, "%:%")) {
       c(foreach_calls(call[[2]]), foreach_calls(call[[3]]))
+    } else if (is_call_to(call, "(")) {
+      foreach_calls(call[[2]])
     } else {
       list(call)
+    }
+  }
+
+  ## Index path to the right-most foreach() call in a, possibly nested,
+  ## foreach() %:% foreach() chain, skipping when() and `(`; NULL if not found
+  find_foreach_path <- function(call) {
+    if (is_call_to(call, "foreach")) {
+      integer(0)
+    } else if (is_call_to(call, "(")) {
+      path <- find_foreach_path(call[[2]])
+      if (is.null(path)) NULL else c(2L, path)
+    } else if (is_call_to(call, "%:%")) {
+      path <- find_foreach_path(call[[3]])
+      if (!is.null(path)) return(c(3L, path))
+      path <- find_foreach_path(call[[2]])
+      if (!is.null(path)) c(2L, path) else NULL
+    } else {
+      NULL
     }
   }
 
@@ -55,7 +79,11 @@ append_transpilers_for_doFuture <- function() {
       options <- make_options_for_doFuture(options, defaults = defaults, wrap = TRUE)
       if (identical(fcn, as.symbol("%:%")) ||
                identical(fcn, quote(foreach::`%:%`))) {
-        idx_EXPR <- 2:3
+        path <- find_foreach_path(expr[[2]])
+        if (is.null(path)) {
+          stop(sprintf("Cannot futurize foreach::`%%:%%` call without a foreach() call: %s", paste(deparse(expr[[2]]), collapse = " ")))
+        }
+        idx_EXPR <- c(2L, path)
       } else {
         idx_EXPR <- 2L
       }
@@ -83,6 +111,7 @@ append_transpilers_for_doFuture <- function() {
   for (name in c("%dofuture%", "%dopar%")) {
     transpilers[[name]] <- list(
       label = sprintf("foreach::foreach() %s { ... } - not supported", name),
+      supported = FALSE,
       transpiler = eval(bquote(function(...) {
         stop(sprintf("Cannot futurize foreach::foreach() %s { ... } - use %%do%% instead", .(name)))
       }))

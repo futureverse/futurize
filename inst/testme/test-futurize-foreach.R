@@ -7,6 +7,7 @@ fcns <- tryCatch({
 }, error = identity)
 print(fcns)
 stopifnot(is.character(fcns), length(fcns) > 0L)
+stopifnot("%do%" %in% fcns, !"%dopar%" %in% fcns, !"%dofuture%" %in% fcns)
 options(future.rng.onMisuse = "error")
 
 plan(multisession)
@@ -35,6 +36,10 @@ message("foreach(...) %:% foreach(...) %do% |> futurize()")
 y_2 <- foreach(x = 1:2) %:% foreach(y = 3L) %do% c(x,y) |> futurize_and_verify()
 str(y_2)
 stopifnot(identical(y_2, y_truth_2))
+
+message("foreach(...) %:% when(...) %do% |> futurize()")
+y_3 <- foreach(x = 1:3) %:% when(x != 2L) %do% x |> futurize_and_verify()
+stopifnot(identical(y_3, list(1L, 3L)))
 
 out <- utils::capture.output({
   y <- foreach(x = 1:3, .combine = c) %do% {
