@@ -1,6 +1,8 @@
 # Changelog
 
-## Version (development version)
+## Version 1.3.0
+
+CRAN release: 2026-12-22
 
 ### New Transpilers
 
@@ -13,11 +15,6 @@
   `localmoran_perm(x, lw, nsim = 999) |> futurize()`,
   `moran.mc(x, lw, nsim = 999, return_boot = TRUE) |> futurize()`, and
   `localmoran.exact(lm.obj, nb = nb) |> futurize()`.
-
-- Add support for Bioconductor package **scran**, e.g.
-  `scoreMarkers(sce, groups = clusters) |> futurize()`,
-  `modelGeneVar(sce) |> futurize()`, and
-  `cyclone(sce, pairs = pairs) |> futurize()`.
 
 ### Bug Fixes
 
@@ -71,6 +68,11 @@
   and listed `%dopar%` and `%dofuture%` for **foreach**, which cannot be
   futurized.
 
+- Futurizing **BiocParallel** functions leaked option
+  `future.disposable` if the call failed or did not use `%dofuture%`,
+  and dropped the futurize options for all but the first `%dofuture%`
+  stage of multi-stage calls.
+
 - Futurized functions in **fgsea**, **GSVA**, **Rsamtools**, **scater**,
   **scuttle**, and **sva** had incorrect default future labels.
 
@@ -102,11 +104,6 @@
   [`terra::predict()`](https://rspatial.github.io/terra/reference/predict.html)
   used the literal future label `"fz:terra::app-%d"` (and similar), and
   did not check for the required R (\>= 4.4.0).
-
-- Futurizing **BiocParallel** functions leaked option
-  `future.disposable` if the call failed or did not use `%dofuture%`,
-  and dropped the futurize options for all but the first `%dofuture%`
-  stage of multi-stage calls.
 
 ## Version 1.2.0
 

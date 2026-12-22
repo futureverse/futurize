@@ -254,7 +254,6 @@ Here are some examples:
 | **[GSVA](https://bioconductor.org/packages/GSVA/)** | `gsva()`, `gsvaRanks()`, `gsvaScores()`, `spatCor()` | **[doFuture](https://doFuture.futureverse.org)** |
 | **[Rsamtools](https://bioconductor.org/packages/Rsamtools/)** | `countBam()`, `scanBam()` | **[doFuture](https://doFuture.futureverse.org)** |
 | **[scater](https://bioconductor.org/packages/scater/)** | `calculatePCA()`, `calculateTSNE()`, `calculateUMAP()`, `runPCA()`, `runTSNE()`, `runUMAP()`, `runColDataPCA()`, `nexprs()`, `getVarianceExplained()`, `plotRLE()` | **[doFuture](https://doFuture.futureverse.org)** |
-| **[scran](https://bioconductor.org/packages/scran/)** | `combineMarkers()`, `correlateNull()`, `correlatePairs()`, `cyclone()`, `denoisePCA()`, `findMarkers()`, `fitTrendPoisson()`, `getDenoisedPCs()`, `modelGeneCV2()`, `modelGeneCV2WithSpikes()`, `modelGeneVar()`, `modelGeneVarByPoisson()`, `modelGeneVarWithSpikes()`, `pairwiseBinom()`, `pairwiseTTests()`, `pairwiseWilcox()`, `quickCluster()`, `scoreMarkers()` | **[doFuture](https://doFuture.futureverse.org)** |
 | **[scuttle](https://bioconductor.org/packages/scuttle/)** | `calculateAverage()`, `logNormCounts()`, `normalizeCounts()`, `perCellQCMetrics()`, `perFeatureQCMetrics()`, `addPerCellQCMetrics()`, `addPerFeatureQCMetrics()`, `addPerCellQC()`, `addPerFeatureQC()`, `numDetectedAcrossCells()`, `numDetectedAcrossFeatures()`, `sumCountsAcrossCells()`, `sumCountsAcrossFeatures()`, `summarizeAssayByGroup()`, `aggregateAcrossCells()`, `aggregateAcrossFeatures()`, `librarySizeFactors()`, `computeLibraryFactors()`, `geometricSizeFactors()`, `computeGeometricFactors()`, `medianSizeFactors()`, `computeMedianFactors()`, `pooledSizeFactors()`, `computePooledFactors()`, `fitLinearModel()` | **[doFuture](https://doFuture.futureverse.org)** |
 | **[SingleCellExperiment](https://bioconductor.org/packages/SingleCellExperiment/)** | `applySCE()` | **[doFuture](https://doFuture.futureverse.org)** |
 | **[sva](https://bioconductor.org/packages/sva/)** | `ComBat()`, `read.degradation.matrix()` | **[doFuture](https://doFuture.futureverse.org)** |
@@ -280,8 +279,6 @@ Here are some examples:
 `counts`` ``<-`` ``Rsamtools``::`[`countBam`](https://rdrr.io/pkg/Rsamtools/man/scanBam.html)`(``bamViews``)`` ``|>`` `[`futurize`](https://futurize.futureverse.org/reference/futurize.md)`(``)`\
 \
 `sce`` ``<-`` ``scater``::`[`runPCA`](https://rdrr.io/pkg/BiocSingular/man/runPCA.html)`(``sce``)`` ``|>`` `[`futurize`](https://futurize.futureverse.org/reference/futurize.md)`(``)`\
-\
-`markers`` ``<-`` ``scran``::`[`scoreMarkers`](https://rdrr.io/pkg/scran/man/scoreMarkers.html)`(``sce``, groups ``=`` ``clusters``)`` ``|>`` `[`futurize`](https://futurize.futureverse.org/reference/futurize.md)`(``)`\
 \
 `qc`` ``<-`` ``scuttle``::`[`perFeatureQCMetrics`](https://rdrr.io/pkg/scuttle/man/perFeatureQCMetrics.html)`(``sce``)`` ``|>`` `[`futurize`](https://futurize.futureverse.org/reference/futurize.md)`(``)`\
 \

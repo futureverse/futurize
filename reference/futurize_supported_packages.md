@@ -41,10 +41,10 @@ pkgs
 #> [34] "pbapply"              "pls"                  "plyr"                
 #> [37] "purrr"                "pvclust"              "riskRegression"      
 #> [40] "rugarch"              "sandwich"             "scater"              
-#> [43] "scran"                "scuttle"              "seriation"           
-#> [46] "shapr"                "spdep"                "stars"               
-#> [49] "stats"                "strucchange"          "sva"                 
-#> [52] "terra"                "tm"                   "vegan"               
+#> [43] "scuttle"              "seriation"            "shapr"               
+#> [46] "spdep"                "stars"                "stats"               
+#> [49] "strucchange"          "sva"                  "terra"               
+#> [52] "tm"                   "vegan"               
 
 if (requireNamespace("future.apply")) {
   fcns <- futurize_supported_functions("base")
