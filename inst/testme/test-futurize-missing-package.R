@@ -23,3 +23,27 @@ stopifnot(
 )
 
 message("*** futurize() with add-on package not installed ... done")
+
+
+message("*** futurize() of a function in a package not installed")
+
+res <- tryCatch({
+  futurize.nonexisting.pkg::foo(1:3) |> futurize()
+}, error = identity)
+print(res)
+stopifnot(
+  inherits(res, "error"),
+  grepl("Please install", conditionMessage(res), fixed = TRUE),
+  grepl("in order to futurize futurize.nonexisting.pkg::foo()", conditionMessage(res), fixed = TRUE)
+)
+
+res <- tryCatch({
+  (futurize.nonexisting.pkg::`%foo%`(1, 2)) |> futurize()
+}, error = identity)
+print(res)
+stopifnot(
+  inherits(res, "error"),
+  grepl("in order to futurize futurize.nonexisting.pkg::`%foo%`", conditionMessage(res), fixed = TRUE)
+)
+
+message("*** futurize() of a function in a package not installed ... done")

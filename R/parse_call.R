@@ -103,7 +103,16 @@ parse_call <- function(call, envir = parent.frame(), what = "transpiler", debug 
       mdebug_pop()
     }
   } else {
-    ns <- getNamespace(ns_name)
+    ## Note, the missing package may also be a dependency of 'ns_name'
+    ns <- tryCatch(getNamespace(ns_name), packageNotFoundError = function(e) {
+      info <- if (grepl("^%.*%$", fcn_name)) {
+        sprintf("%s::`%s`", ns_name, fcn_name)
+      } else {
+        sprintf("%s::%s()", ns_name, fcn_name)
+      }
+      stop(sprintf("Please install %s in order to %s %s",
+           sQuote(e[["package"]]), what, info), call. = FALSE)
+    })
     if (!exists(fcn_name, mode = "function", envir = ns, inherits = TRUE)) {
       stop(sprintf("No such function in %s: %s()", sQuote(ns_name), deparse(call)))
     }

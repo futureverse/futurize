@@ -6,6 +6,11 @@
    e.g. `(foreach(x = xs)) %do% fcn(x) |> futurize()`, failed with an
    error on `2 arguments passed to '(' which requires 1`.
 
+ * Futurizing a function of a package that is not installed, e.g.
+   `pkg::fcn(xs) |> futurize()`, now gives the intended, informative
+   error message on `Please install 'pkg' in order to futurize
+   pkg::fcn()`.
+
 
 # Version 1.3.0 [2026-12-21]
 
