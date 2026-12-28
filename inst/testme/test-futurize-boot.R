@@ -110,5 +110,20 @@ if (requireNamespace("stats", quietly = TRUE)) {
 
 message("tsboot() ... done")
 
+message("Numeric 'seed' is not supported - also for multi-line calls")
+res <- tryCatch({
+  boot::boot(data = 1:10, statistic = function(data, idxs) {
+    m <- mean(data[idxs])
+    m + 1
+  }, R = 4L) |> futurize(seed = 42)
+}, error = identity)
+print(res)
+msg <- conditionMessage(res)
+stopifnot(
+  inherits(res, "error"),
+  length(gregexpr("must be logical", msg, fixed = TRUE)[[1]]) == 1L,
+  grepl("not numeric: boot::boot(", msg, fixed = TRUE)
+)
+
 plan(sequential)
 } ## if (requireNamespace("boot"))

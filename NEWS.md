@@ -19,6 +19,10 @@
    of an inner `futurize()` call, e.g. `seed = TRUE` was ignored in
    `pblapply(lapply(xs, f) |> futurize(seed = TRUE), g) |> futurize()`.
 
+ * The error message on `futurize()` option `seed` having to be logical,
+   which is the case for, e.g., `boot::boot()`, was garbled if the
+   futurized call spanned multiple lines.
+
 
 # Version 1.3.0 [2026-12-21]
 

@@ -33,7 +33,7 @@ make_futurize_for_makeClusterFuture <- function(defaults = list(), args = list()
     if ("seed" %in% attr(options, "specified")) {
       seed_value <- options[["seed"]]
       if (is.numeric(seed_value)) {
-        stop(sprintf("futurize() option 'seed' must be logical for this function call, not %s: %s", class(seed_value)[1], deparse(expr)))
+        stop(sprintf("futurize() option 'seed' must be logical for this function call, not %s: %s", class(seed_value)[1], paste(deparse(expr), collapse = " ")))
       }
     }
     expr <- append_call_arguments(expr, .args = args)
