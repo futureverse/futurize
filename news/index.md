@@ -1,5 +1,27 @@
 # Changelog
 
+## Version (development version)
+
+### Bug Fixes
+
+- Futurizing a
+  [`foreach()`](https://rdrr.io/pkg/foreach/man/foreach.html) or
+  [`times()`](https://rdrr.io/pkg/foreach/man/foreach.html) call wrapped
+  in parentheses, e.g. `(foreach(x = xs)) %do% fcn(x) |> futurize()`,
+  failed with an error on `2 arguments passed to '(' which requires 1`.
+
+- Futurizing a function of a package that is not installed, e.g.
+  `pkg::fcn(xs) |> futurize()`, now gives the intended, informative
+  error message on
+  `Please install 'pkg' in order to futurize pkg::fcn()`.
+
+- An inner
+  [`futurize()`](https://futurize.futureverse.org/reference/futurize.md)
+  call could cause the options of an outer
+  [`futurize()`](https://futurize.futureverse.org/reference/futurize.md)
+  call to be ignored, e.g. `seed = TRUE` in
+  `pblapply(pblapply(xs, f) |> futurize(), g) |> futurize(seed = TRUE)`.
+
 ## Version 1.3.0
 
 CRAN release: 2026-12-22
@@ -63,8 +85,7 @@ CRAN release: 2026-12-22
   unwrap the expression.
 
 - [`futurize_supported_functions()`](https://futurize.futureverse.org/reference/futurize_supported_packages.md)
-  omitted functions that a package re-exports,
-  e.g. [`scater::runPCA()`](https://rdrr.io/pkg/BiocSingular/man/runPCA.html),
+  omitted functions that a package re-exports, e.g. `scater::runPCA()`,
   and listed `%dopar%` and `%dofuture%` for **foreach**, which cannot be
   futurized.
 
@@ -145,10 +166,8 @@ CRAN release: 2026-11-23
   when using batch tuners. Asynchronous tuners are not supported,
   because they do not use futures.
 
-- Add support for new **GSVA** (\>= 2.7.25) functions
-  [`gsvaRowNorm()`](https://rdrr.io/pkg/GSVA/man/gsvaRanks.html),
-  [`gsvaColRanks()`](https://rdrr.io/pkg/GSVA/man/gsvaRanks.html), and
-  [`gsvaColScores()`](https://rdrr.io/pkg/GSVA/man/gsvaRanks.html).
+- Add support for new **GSVA** (\>= 2.7.25) functions `gsvaRowNorm()`,
+  `gsvaColRanks()`, and `gsvaColScores()`.
 
 ### Bug Fixes
 
@@ -297,10 +316,8 @@ CRAN release: 2026-06-12
 ### Documentation
 
 - Update **SingleCellExperiment** and **scuttle** examples and tests to
-  use
-  [`scuttle::perFeatureQCMetrics()`](https://rdrr.io/pkg/scuttle/man/perFeatureQCMetrics.html)
-  instead of the deprecated
-  [`scuttle::perCellQCMetrics()`](https://rdrr.io/pkg/scuttle/man/perCellQCMetrics.html).
+  use `scuttle::perFeatureQCMetrics()` instead of the deprecated
+  `scuttle::perCellQCMetrics()`.
 
 ### Bug Fixes
 
@@ -480,8 +497,7 @@ This is the first version submitted to CRAN.
   `%dopar%` or `%dofuture%`.
 
 - Error messages now distinguish between infix operators (e.g. `%do%`)
-  and functions
-  (e.g. [`lapply()`](https://rdrr.io/pkg/BiocGenerics/man/lapply.html)).
+  and functions (e.g. [`lapply()`](https://rdrr.io/r/base/lapply.html)).
 
 ## Version 0.0.5
 
@@ -489,8 +505,8 @@ This is the first version submitted to CRAN.
 
 - Add support for futurizing calls nested in one or more layers of
   `{ ... }`, `( ... )`, `local( ... )`,
-  [`I()`](https://rdrr.io/pkg/S4Vectors/man/S4Vectors-internals.html),
-  and [`identity()`](https://rdrr.io/r/base/identity.html), e.g.
+  [`I()`](https://rdrr.io/r/base/AsIs.html), and
+  [`identity()`](https://rdrr.io/r/base/identity.html), e.g.
   `local({ lapply(x, f) }) |> futurize()` is the same as
   `local({ lapply(x, f) |> futurize() })`.
 
