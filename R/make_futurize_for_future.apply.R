@@ -16,8 +16,8 @@ make_futurize_for_future.apply <- function(defaults = list(), args = list(), tem
     template <- bquote_compile(
      local({
         ## This will be automatically consumed and removed by 'future.apply'
-        options(future.disposable = structure(.(OPTS), dispose = FALSE))
-        on.exit(options(future.disposable = NULL))
+        ...future_oopts <- options(future.disposable = structure(.(OPTS), dispose = FALSE))
+        on.exit(options(...future_oopts))
         .(EXPR)
       })
     )

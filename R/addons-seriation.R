@@ -1,8 +1,8 @@
 # seriation::train(...) =>
 #
 # with(doFuture::registerDoFuture(flavor = "%dofuture%"), local({
-#   options(future.disposable = structure(OPTS, dispose = FALSE))
-#   on.exit(options(future.disposable = NULL))
+#   ...future_oopts <- options(future.disposable = structure(OPTS, dispose = FALSE))
+#   on.exit(options(...future_oopts))
 #   seriation::seriate_best(...)
 # }))
 #

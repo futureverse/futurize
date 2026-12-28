@@ -2,8 +2,8 @@
 #
 # local({
 #   ## This will be automatically consumed and removed by 'future.apply'
-#   options(future.disposable = structure(<future options>, dispose = FALSE))
-#   on.exit(options(future.disposable = NULL))
+#   ...future_oopts <- options(future.disposable = structure(<future options>, dispose = FALSE))
+#   on.exit(options(...future_oopts))
 #   shapr::explain(...)
 # })
 #

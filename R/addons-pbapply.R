@@ -1,8 +1,8 @@
 # pbapply::pblapply(xs, fcn, ...) =>
 #
 # local({
-#   options(future.disposable = structure(OPTS, dispose = FALSE))
-#   on.exit(options(future.disposable = NULL))
+#   ...future_oopts <- options(future.disposable = structure(OPTS, dispose = FALSE))
+#   on.exit(options(...future_oopts))
 #   pbapply::pblapply(xs, fcn, ..., cl = "future")
 # })
 #
@@ -10,8 +10,8 @@ append_transpilers_for_pbapply <- function() {
   template <- bquote_compile(
    local({
       ## This will be automatically consumed and removed by 'future.apply'
-      options(future.disposable = structure(.(OPTS), dispose = FALSE))
-      on.exit(options(future.disposable = NULL))
+      ...future_oopts <- options(future.disposable = structure(.(OPTS), dispose = FALSE))
+      on.exit(options(...future_oopts))
       .(EXPR)
     })
   )

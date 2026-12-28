@@ -37,5 +37,12 @@ if (requireNamespace("stars")) {
   result3 <- stars::st_apply(s, MARGIN = 1, FUN = mean) |> futurize_and_verify()
   stopifnot(identical(getOption("future.globals.maxSize"), oopts))
 
+  message("futurize() restores an already set option 'future.disposable'")
+  outer <- structure(list(label = "outer"), dispose = FALSE)
+  options(future.disposable = outer)
+  y <- stars::st_apply(s, MARGIN = 1, FUN = mean) |> futurize()
+  stopifnot(identical(getOption("future.disposable"), outer))
+  options(future.disposable = NULL)
+
   plan(sequential)
 } ## if (requireNamespace("stars"))

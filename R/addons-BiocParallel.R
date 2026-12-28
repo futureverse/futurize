@@ -9,8 +9,8 @@ append_transpilers_for_BiocParallel <- function() {
   template_stdout <- bquote_compile(
     with(doFuture::registerDoFuture(flavor = "%dofuture%"), local({
       ## Keep for all %dofuture% stages; always reset on exit
-      options(future.disposable = structure(.(OPTS), dispose = FALSE))
-      on.exit(options(future.disposable = NULL))
+      ...future_oopts <- options(future.disposable = structure(.(OPTS), dispose = FALSE))
+      on.exit(options(...future_oopts))
       .(EXPR)
     }))
   )
@@ -21,8 +21,8 @@ append_transpilers_for_BiocParallel <- function() {
   template_no_stdout <- bquote_compile(
     with(doFuture::registerDoFuture(flavor = "%dofuture%"), local({
       ## Keep for all %dofuture% stages; always reset on exit
-      options(future.disposable = structure(.(OPTS), dispose = FALSE))
-      on.exit(options(future.disposable = NULL))
+      ...future_oopts <- options(future.disposable = structure(.(OPTS), dispose = FALSE))
+      on.exit(options(...future_oopts))
       ...futurize.result <- tryCatch({
         ...futurize.nullcon <- file(nullfile(), open = "w")
         sink(file = ...futurize.nullcon, type = "output")

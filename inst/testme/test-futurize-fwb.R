@@ -59,5 +59,12 @@ if (requireNamespace("fwb") && requireNamespace("boot")) {
   #v and v2 should not differ if futurize_and_verify() engages cl = "future"
   stopifnot(all.equal(v, v2))
 
+  message("futurize() restores an already set option 'future.disposable'")
+  outer <- structure(list(label = "outer"), dispose = FALSE)
+  options(future.disposable = outer)
+  y <- fwb::fwb(city, function(data, w) sum(data$x * w), R = 5L) |> futurize()
+  stopifnot(identical(getOption("future.disposable"), outer))
+  options(future.disposable = NULL)
+
   plan(sequential)
 } ## if (requireNamespace("fwb") && requireNamespace("boot"))

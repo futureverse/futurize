@@ -13,8 +13,8 @@ make_futurize_for_doFuture <- function(defaults = list(), args = list(), templat
     template <- bquote_compile(
       with(doFuture::registerDoFuture(flavor = "%dofuture%"),
         local({
-          options(future.disposable = structure(.(OPTS), dispose = FALSE))
-          on.exit(options(future.disposable = NULL))
+          ...future_oopts <- options(future.disposable = structure(.(OPTS), dispose = FALSE))
+          on.exit(options(...future_oopts))
           .(EXPR)
         })
       )

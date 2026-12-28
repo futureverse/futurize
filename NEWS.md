@@ -11,6 +11,10 @@
    error message on `Please install 'pkg' in order to futurize
    pkg::fcn()`.
 
+ * An inner `futurize()` call could cause the options of an outer
+   `futurize()` call to be ignored, e.g. `seed = TRUE` in
+   `pblapply(pblapply(xs, f) |> futurize(), g) |> futurize(seed = TRUE)`.
+
 
 # Version 1.3.0 [2026-12-21]
 

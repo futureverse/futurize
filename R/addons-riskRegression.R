@@ -1,8 +1,8 @@
 # riskRegression::Score(...) =>
 #
 # with(doFuture::registerDoFuture(flavor = "%dofuture%"), local({
-#   options(future.disposable = structure(OPTS, dispose = FALSE))
-#   on.exit(options(future.disposable = NULL))
+#   ...future_oopts <- options(future.disposable = structure(OPTS, dispose = FALSE))
+#   on.exit(options(...future_oopts))
 #   riskRegression::Score(..., parallel = "as.registered",
 #                         progress.bar = NULL)
 # }))
@@ -11,8 +11,8 @@ append_transpilers_for_riskRegression <- function() {
   template <- bquote_compile(
     with(doFuture::registerDoFuture(flavor = "%dofuture%"),
       local({
-        options(future.disposable = structure(.(OPTS), dispose = FALSE))
-        on.exit(options(future.disposable = NULL))
+        ...future_oopts <- options(future.disposable = structure(.(OPTS), dispose = FALSE))
+        on.exit(options(...future_oopts))
         .(EXPR)
       })
     )

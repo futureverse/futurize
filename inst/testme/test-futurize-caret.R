@@ -31,5 +31,12 @@ print(model)
 
 ## Cannot really compare results, because of different RNGs
 
+message("futurize() restores an already set option 'future.disposable'")
+outer <- structure(list(label = "outer"), dispose = FALSE)
+options(future.disposable = outer)
+y <- nearZeroVar(iris[, -5], saveMetrics = TRUE) |> futurize()
+stopifnot(identical(getOption("future.disposable"), outer))
+options(future.disposable = NULL)
+
 plan(sequential)
 } ## if (requireNamespace("caret") && requireNamespace("randomForest"))

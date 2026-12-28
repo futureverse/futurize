@@ -47,6 +47,13 @@ if (requireNamespace("terra") && requireNamespace("future.apply")) {
   result3 <- tile_apply(r2, function(x) x * 2, tiles = 2L) |> futurize_and_verify()
   stopifnot(identical(getOption("future.disposable"), oopts))
 
+  message("futurize() restores an already set option 'future.disposable'")
+  outer <- structure(list(label = "outer"), dispose = FALSE)
+  options(future.disposable = outer)
+  y <- tile_apply(r2, function(x) x * 2, tiles = 2L) |> futurize()
+  stopifnot(identical(getOption("future.disposable"), outer))
+  options(future.disposable = NULL)
+
   ## Argument 'cores' must not be specified when using futurize()
   res <- tryCatch({
     tile_apply(r2, function(x) x * 2, cores = 2L) |> futurize()

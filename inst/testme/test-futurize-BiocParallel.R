@@ -99,5 +99,17 @@ stopifnot(identical(y, list(1L, 2L)), is.null(getOption("future.disposable")))
 res <- try(BiocParallel::bplapply(1:2, function(x) stop("boom")) |> futurize(), silent = TRUE)
 stopifnot(inherits(res, "try-error"), is.null(getOption("future.disposable")))
 
+message("futurize() restores an already set option 'future.disposable'")
+outer <- structure(list(label = "outer"), dispose = FALSE)
+options(future.disposable = outer)
+y <- BiocParallel::bplapply(1:2, identity) |> futurize()
+stopifnot(identical(getOption("future.disposable"), outer))
+options(future.disposable = NULL)
+
+options(future.disposable = outer)
+y <- BiocParallel::bplapply(1:2, identity) |> futurize(stdout = FALSE)
+stopifnot(identical(getOption("future.disposable"), outer))
+options(future.disposable = NULL)
+
 plan(sequential)
 } ## if (requireNamespace("BiocParallel"))

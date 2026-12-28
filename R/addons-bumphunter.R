@@ -1,8 +1,8 @@
 # bumphunter::bumphunter(mat, design, chr, pos, ...) =>
 #
 # with(doFuture::registerDoFuture(flavor = "%dofuture%"), local({
-#   options(future.disposable = structure(OPTS, dispose = FALSE))
-#   on.exit(options(future.disposable = NULL))
+#   ...future_oopts <- options(future.disposable = structure(OPTS, dispose = FALSE))
+#   on.exit(options(...future_oopts))
 #   bumphunter::bumphunter(mat, design, chr, pos, ...)
 # }))
 #

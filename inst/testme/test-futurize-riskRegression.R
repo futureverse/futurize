@@ -56,5 +56,15 @@ res <- tryCatch({
 }, error = identity)
 stopifnot(inherits(res, "error"), grepl("progress.bar", conditionMessage(res)))
 
+message("futurize() restores an already set option 'future.disposable'")
+outer <- structure(list(label = "outer"), dispose = FALSE)
+options(future.disposable = outer)
+y <- Score(list("CSC" = fit), data = d,
+           formula = Hist(time, event) ~ 1,
+           times = 5, B = 10, split.method = "bootcv",
+           seed = 42) |> futurize()
+stopifnot(identical(getOption("future.disposable"), outer))
+options(future.disposable = NULL)
+
 plan(sequential)
 } ## if (requireNamespace("riskRegression"))

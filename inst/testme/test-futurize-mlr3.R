@@ -78,5 +78,12 @@ if (requireNamespace("mirai")) {
   stopifnot(is.null(getOption("mlr3.mirai_parallelization")))
 }
 
+message("futurize() restores an already set option 'future.disposable'")
+outer <- structure(list(label = "outer"), dispose = FALSE)
+options(future.disposable = outer)
+y <- resample(task, learner, resampling) |> futurize()
+stopifnot(identical(getOption("future.disposable"), outer))
+options(future.disposable = NULL)
+
 plan(sequential)
 } ## if (requireNamespace("mlr3"))

@@ -2,8 +2,8 @@
 # terra::tile_apply(x, fun, cores = 1, ...) =>
 #
 # local({
-#   options(future.disposable = structure(OPTS, dispose = FALSE))
-#   on.exit(options(future.disposable = NULL))
+#   ...future_oopts <- options(future.disposable = structure(OPTS, dispose = FALSE))
+#   on.exit(options(...future_oopts))
 #   terra::focal(x, w, fun, ..., cores = "future")
 # })
 #

@@ -92,5 +92,22 @@ message("futurize(options = list())")
 y <- pblapply(1:2, identity) |> futurize(options = list())
 stopifnot(identical(y, list(1L, 2L)))
 
+message("futurize() restores an already set option 'future.disposable'")
+outer <- structure(list(label = "outer"), dispose = FALSE)
+options(future.disposable = outer)
+y <- pblapply(1:2, identity) |> futurize()
+stopifnot(identical(getOption("future.disposable"), outer))
+options(future.disposable = NULL)
+
+message("An inner futurize() call does not affect the options of an outer one")
+created <- function() plan("backend")[["counters"]][["created"]]
+n0 <- created()
+y <- pblapply(pblapply(1:4, identity) |> futurize(chunk_size = 4L), function(x) {
+  rnorm(1)
+}) |> futurize(seed = TRUE, chunk_size = 1L)
+n <- created() - n0
+print(n)
+stopifnot(length(y) == 4L, n == 1L + 4L)
+
 plan(sequential)
 } ## if (requireNamespace("pbapply") && requireNamespace("future.apply"))

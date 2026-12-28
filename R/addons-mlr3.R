@@ -2,13 +2,13 @@
 #
 # local({
 #   ## This will be automatically consumed and removed by 'future.apply'
-#   options(future.disposable = structure(<future options>, dispose = FALSE))
+#   ...future_disposable <- options(future.disposable = structure(<future options>, dispose = FALSE))
 #   ## Make sure 'mlr3' parallelizes via futures, even if mirai daemons
 #   ## have been set up for the 'mlr3' compute profile
 #   ...future_oopts <- options(mlr3.mirai_parallelization = ".futurize-no-mirai")
 #   on.exit({
 #     options(...future_oopts)
-#     options(future.disposable = NULL)
+#     options(...future_disposable)
 #   })
 #   mlr3::resample(...)
 # })
@@ -41,13 +41,13 @@ make_futurize_for_mlr3 <- local({
         plain = bquote_compile(
          local({
             ## This will be automatically consumed and removed by 'future.apply'
-            options(future.disposable = structure(.(OPTS), dispose = FALSE))
+            ...future_disposable <- options(future.disposable = structure(.(OPTS), dispose = FALSE))
             ## Make sure 'mlr3' parallelizes via futures, even if mirai daemons
             ## have been set up for the 'mlr3' compute profile
             ...future_oopts <- options(mlr3.mirai_parallelization = ".futurize-no-mirai")
             on.exit({
               options(...future_oopts)
-              options(future.disposable = NULL)
+              options(...future_disposable)
             })
             .(EXPR)
           })
@@ -55,13 +55,13 @@ make_futurize_for_mlr3 <- local({
         prologue = bquote_compile(
          local({
             ## This will be automatically consumed and removed by 'future.apply'
-            options(future.disposable = structure(.(OPTS), dispose = FALSE))
+            ...future_disposable <- options(future.disposable = structure(.(OPTS), dispose = FALSE))
             ## Make sure 'mlr3' parallelizes via futures, even if mirai daemons
             ## have been set up for the 'mlr3' compute profile
             ...future_oopts <- options(mlr3.mirai_parallelization = ".futurize-no-mirai")
             on.exit({
               options(...future_oopts)
-              options(future.disposable = NULL)
+              options(...future_disposable)
             })
             .(PROLOGUE)
             .(EXPR)
