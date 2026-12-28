@@ -135,6 +135,26 @@ transpile <- local({
 class(transpile) <- c("transpiler", class(transpile))
 
 
+#' Registers the transpilers of a package, if there are any
+#'
+#' @param type Type of the transpilers.
+#'
+#' @param package The name of the package.
+#'
+#' @return
+#' The transpilers registered for the package, or NULL if there are none.
+#' If the transpilers exist, but could not be set up, then an error is
+#' signaled, e.g. when a newer version of R is required.
+#'
+#' @noRd
+make_transpilers_on_demand <- function(type, package, debug = FALSE) {
+  fcns <- transpilers_for_package(type = type, package = package, action = "get", debug = debug)
+  if (length(fcns) == 0L) return(NULL)
+  transpilers_for_package(type = type, package = package, action = "make", debug = debug)
+  get_transpilers(type)[[package]]
+} ## make_transpilers_on_demand()
+
+
 #' Finds transpiler for S3 method for S3 generic function call and object
 #'
 #' @inheritParams find_s3_method
@@ -163,11 +183,7 @@ find_s3_method_transpiler <- function(fcn, fcn_name, call, envir, type, what = "
 
   ## If non-existing, retry by first trying to register transpilers for the package
   if (is.null(transpilers)) {
-    transpilers <- tryCatch({
-      transpilers_for_package(type = type, package = pkg, action = "make", debug = debug)
-      transpiler_sets <- get_transpilers(type)
-      transpiler_sets[[pkg]]
-    }, error = function(e) NULL)
+    transpilers <- make_transpilers_on_demand(type = type, package = pkg, debug = debug)
   }
 
   transpiler <- transpilers[[name]]
@@ -199,11 +215,7 @@ find_s4_method_transpiler <- function(fcn, fcn_name, call, envir, type, what = "
 
   ## If non-existing, retry by first trying to register transpilers for the package
   if (is.null(transpilers)) {
-    transpilers <- tryCatch({
-      transpilers_for_package(type = type, package = pkg, action = "make", debug = debug)
-      transpiler_sets <- get_transpilers(type)
-      transpiler_sets[[pkg]]
-    }, error = function(e) NULL)
+    transpilers <- make_transpilers_on_demand(type = type, package = pkg, debug = debug)
   }
 
   transpiler <- transpilers[[name]]
@@ -393,17 +405,18 @@ get_transpiler <- function(expr, envir = parent.frame(), unwrap = list(), type, 
     }
 
     ## Get transpiler package addons
-    ## tryCatch() is needed for cases where a package re-exports a generic
-    ## from another package, e.g. scater::runPCA() is a re-export of
+    ## There might be none, e.g. when a package re-exports a generic from
+    ## another package, such as scater::runPCA(), which is a re-export of
     ## BiocSingular::runPCA()
     ##
     ## If a factory function fails because a package it needs is not
     ## available, e.g. 'future.apply' for base::lapply(), then we
-    ## report on that
-    req_pkgs <- tryCatch(
+    ## report on that. All other errors are signaled as-is, e.g. when
+    ## a newer version of R is required
+    fcns <- transpilers_for_package(type = type, package = ns_name, action = "get", debug = debug)
+    req_pkgs <- if (length(fcns) == 0L) NULL else tryCatch(
       transpilers_for_package(type = type, package = ns_name, action = "make", debug = debug),
-      packageNotFoundError = identity,
-      error = function(e) NULL
+      packageNotFoundError = identity
     )
     
     if (inherits(req_pkgs, "packageNotFoundError")) {

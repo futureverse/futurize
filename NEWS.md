@@ -28,6 +28,11 @@
    alternative to option `label`, and could use it instead of `label`
    if both were specified. Now it is ignored, as for other functions.
 
+ * Futurizing functions of **lavaan**, **spdep**, and **tm** in R
+   (< 4.4.0) gave a misleading error message on the function not being
+   in one of the registered futurize namespaces. Now the error message
+   explains that R (>= 4.4.0) is required.
+
 
 # Version 1.3.0 [2026-12-21]
 
