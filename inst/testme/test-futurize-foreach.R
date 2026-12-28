@@ -75,6 +75,51 @@ y <- times(4L) %do% { 42L } |> futurize_and_verify(chunk_size = 2L)
 print(y)
 stopifnot(identical(y, rep(42L, times = 4L)))
 
+message("(foreach(...)) %do% |> futurize()")
+y <- (foreach(x = 1:3, .combine = c)) %do% sqrt(x) |> futurize_and_verify()
+print(y)
+stopifnot(identical(y, y_truth))
+
+y <- ((foreach::foreach(x = 1:3, .combine = c))) %do% sqrt(x) |> futurize_and_verify()
+print(y)
+stopifnot(identical(y, y_truth))
+
+message("(foreach(...) %:% foreach(...)) %do% |> futurize()")
+y_2 <- (foreach(x = 1:2) %:% foreach(y = 3L)) %do% c(x,y) |> futurize_and_verify()
+str(y_2)
+stopifnot(identical(y_2, y_truth_2))
+
+message("(times(...)) %do% |> futurize()")
+y <- (times(3L)) %do% { 42L } |> futurize_and_verify()
+print(y)
+stopifnot(identical(y, rep(42L, times = 3L)))
+
+message("Parentheses do not change how the call is futurized")
+stopifnot(
+  identical(
+    futurize((foreach(x = 1:3)) %do% x, eval = FALSE),
+    futurize(foreach(x = 1:3) %do% x, eval = FALSE)
+  ),
+  identical(
+    futurize((foreach(x = 1:2) %:% foreach(y = 3L)) %do% c(x,y), eval = FALSE),
+    futurize(foreach(x = 1:2) %:% foreach(y = 3L) %do% c(x,y), eval = FALSE)
+  ),
+  identical(
+    futurize((times(3L)) %do% 42L, eval = FALSE),
+    futurize(times(3L) %do% 42L, eval = FALSE)
+  )
+)
+
+message("(foreach(..., .options.future = ...)) %do% |> futurize() is an error")
+res <- tryCatch({
+  (foreach(x = 1, .options.future = list(seed = TRUE))) %do% x |> futurize()
+}, error = identity)
+print(res)
+stopifnot(
+  inherits(res, "error"),
+  grepl("Cannot futurize foreach(..., .options.future = ...)", conditionMessage(res), fixed = TRUE)
+)
+
 message("Non-supported %dopar% and %dofuture%")
 res <- tryCatch({ foreach(x = 1) %dopar% x |> futurize_and_verify() }, FuturizeTestAssertionError = stop, error = identity)
 print(res)

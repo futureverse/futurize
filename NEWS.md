@@ -1,6 +1,10 @@
 # Version (development version)
 
- * ...
+## Bug Fixes
+
+ * Futurizing a `foreach()` or `times()` call wrapped in parentheses,
+   e.g. `(foreach(x = xs)) %do% fcn(x) |> futurize()`, failed with an
+   error on `2 arguments passed to '(' which requires 1`.
 
 
 # Version 1.3.0 [2026-12-21]

@@ -53,6 +53,11 @@ append_transpilers_for_doFuture <- function() {
   transpiler <- function(expr, options = NULL) {
     ## Replace `%do%` with doFuture::`%dofuture%`
     expr[[1]] <- quote(doFuture::`%dofuture%`)
+
+    ## Drop any parentheses around the left-hand side,
+    ## e.g. (foreach(...)) %do% { ... } and (times(...)) %do% { ... }
+    while (is_call_to(expr[[2]], "(")) expr[[2]] <- expr[[2]][[2]]
+
     call <- expr[[2]]
     fcn <- call[[1]]
     
