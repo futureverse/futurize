@@ -24,7 +24,8 @@ re-enabled.}
 \code{\link[base]{substitute}()}:d, otherwise not.}
 
 \item{options, \ldots}{Named options, passed to \code{\link[=futurize_options]{futurize_options()}},
-controlling how futures are resolved.}
+controlling how futures are resolved.
+Specify either \code{options} or individual options via \code{...}, but not both.}
 
 \item{when}{If TRUE (default), the expression is futurized, otherwise not.}
 

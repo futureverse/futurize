@@ -1,5 +1,12 @@
 # Version (development version)
 
+## Significant Changes
+
+ * It is now an error to specify argument `options` of `futurize()`
+   together with individual options, e.g.
+   `futurize(options = futurize_options(rng = TRUE), rng = FALSE)`.
+   Previously, the individual options were silently ignored.
+
 ## Bug Fixes
 
  * Futurizing a `foreach()` or `times()` call wrapped in parentheses,

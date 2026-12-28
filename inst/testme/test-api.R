@@ -149,6 +149,30 @@ stopifnot("extra_opt" %in% attr(opts, "specified"))
 
 
 # --------------------------------------------------------------------
+# futurize() options must be specified either via 'options' or '...'
+# --------------------------------------------------------------------
+exprs <- list(
+  quote(futurize(lapply(1:2, identity), options = futurize_options(rng = TRUE), rng = FALSE)),
+  quote(futurize(lapply(1:2, identity), options = futurize_options(rng = TRUE), rng = FALSE, eval = FALSE)),
+  quote(futurize(lapply(1:2, identity), options = list(), label = "abc", rng = FALSE))
+)
+for (expr in exprs) {
+  print(expr)
+  res <- tryCatch(eval(expr), error = identity)
+  print(res)
+  stopifnot(
+    inherits(res, "error"),
+    grepl("'options'", conditionMessage(res), fixed = TRUE),
+    grepl("rng", conditionMessage(res), fixed = TRUE)
+  )
+}
+
+## Arguments that are not future options may be combined with 'options'
+y <- futurize(lapply(1:2, identity), options = futurize_options(rng = TRUE), when = FALSE)
+stopifnot(identical(y, list(1L, 2L)))
+
+
+# --------------------------------------------------------------------
 # futurize_supported_packages() and futurize_supported_functions()
 # --------------------------------------------------------------------
 pkgs <- futurize_supported_packages()

@@ -10,6 +10,7 @@
 #'
 #' @param options,\ldots Named options, passed to [futurize_options()],
 #' controlling how futures are resolved.
+#' Specify either `options` or individual options via `...`, but not both.
 #' 
 #' @param when If TRUE (default), the expression is futurized, otherwise not.
 #'
@@ -180,6 +181,11 @@
 #' @export
 futurize <- function(expr, substitute = TRUE, options = futurize_options(...), ..., when = TRUE, eval = TRUE, envir = parent.frame()) {
   if (substitute) expr <- substitute(expr)
+
+  if (!missing(options) && ...length() > 0L) {
+    stop(sprintf("futurize() argument 'options' must not be specified together with other options (%s); specify them all via futurize_options() instead", commaq(...names())), call. = FALSE)
+  }
+
   debug <- isDebugEnabled()
   if (debug) {
     mdebug_push("futurize() ...")
