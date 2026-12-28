@@ -86,12 +86,27 @@ jobs:
           sed -i '/ez,/d' DESCRIPTION
         shell: bash {0}
 
+      ## WORKAROUND: BiocParallel (< 1.48.1) does not compile with
+      ## BH (>= 1.93.0), cf. https://github.com/Bioconductor/BiocParallel/issues/290
+      ## Bioconductor 3.24 has a fixed version, but 'pak' defaults to 3.23
+      - name: Use Bioconductor 3.24
+        if: runner.os == 'Linux' && matrix.config.r == 'release'
+        run: echo "R_BIOC_VERSION=3.24" >> "$GITHUB_ENV"
+        shell: bash
+
+      ## Bioconductor 3.22 is frozen, so use the previous version of BH there
+      - name: Use older version of BH
+        if: runner.os == 'Linux' && matrix.config.r == 'oldrel'
+        run: echo "EXTRA_PKGS=cran/BH@1.90.0-1" >> "$GITHUB_ENV"
+        shell: bash
+
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
           dependencies: ${{ matrix.config.without_suggests && '"hard"' || '"all"' }}
           extra-packages: |
             any::rcmdcheck
             any::remotes
+            ${{ env.EXTRA_PKGS }}
           needs: check
 
       - name: Install package itself (special case)
