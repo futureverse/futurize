@@ -7,11 +7,11 @@ make_options_for_furrr <- local({
       defaults_base <<- setdiff(names(formals(furrr::furrr_options)), "...")
     }
 
+    ## futurize() option 'label' is called 'prefix' in 'furrr'. The latter is
+    ## not a futurize() option, so ignore it, like other unknown options
+    options[["prefix"]] <- NULL
+    names(options)[names(options) == "label"] <- "prefix"
     names <- names(options)
-    if ("label" %in% names) {
-      names[names == "label"] <- "prefix"
-      names(options) <- names
-    }
     
     ## Set default 'prefix'?
     if (!"prefix" %in% names && "prefix" %in% names(defaults)) {

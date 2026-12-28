@@ -94,5 +94,17 @@ for (kk in seq_along(exprs)) {
 message("Special case: Zero futurize() options")
 y <- map(1, identity) |> futurize_and_verify(options = list())
 
+message("Option 'label' is supported, but furrr-specific option 'prefix' is ignored")
+prefix_of <- function(expr) {
+  ## purrr::map(...) => furrr::future_map(..., .options = <furrr_options>)
+  eval(as.list(expr)[[".options"]])[["prefix"]]
+}
+stopifnot(
+  identical(prefix_of(purrr::map(1:2, identity) |> futurize(label = "L", eval = FALSE)), "L"),
+  identical(prefix_of(purrr::map(1:2, identity) |> futurize(prefix = "P", eval = FALSE)), "fz:purrr::map"),
+  identical(prefix_of(purrr::map(1:2, identity) |> futurize(label = "L", prefix = "P", eval = FALSE)), "L"),
+  identical(prefix_of(purrr::map(1:2, identity) |> futurize(prefix = "P", label = "L", eval = FALSE)), "L")
+)
+
 plan(sequential)
 } ## if (requireNamespace("purrr") && requireNamespace("furrr"))

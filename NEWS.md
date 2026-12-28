@@ -23,6 +23,11 @@
    which is the case for, e.g., `boot::boot()`, was garbled if the
    futurized call spanned multiple lines.
 
+ * `futurize()` for **purrr** and **crossmap** functions accepted
+   `prefix`, which is specific to **furrr**, as an undocumented
+   alternative to option `label`, and could use it instead of `label`
+   if both were specified. Now it is ignored, as for other functions.
+
 
 # Version 1.3.0 [2026-12-21]
 
