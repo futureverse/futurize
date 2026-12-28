@@ -194,6 +194,15 @@ futurize <- function(expr, substitute = TRUE, options = futurize_options(...), .
     return(transpile(expr, substitute = FALSE, options = options, when = when, eval = eval, disable = disable, type = "futurize::add-on", envir = envir, what = "futurize", debug = debug))
   }
 
+  ## If called while evaluating an outer futurize() call, e.g. as part of
+  ## its arguments, then make sure the options of the outer call do not
+  ## override the options of this call. Disposable options set by others,
+  ## e.g. %seed%, are left as-is.
+  if (identical(attr(getOption("future.disposable"), "dispose"), FALSE)) {
+    outer_oopts <- options(future.disposable = NULL)
+    on.exit(options(outer_oopts), add = TRUE)
+  }
+
   ## Adjust RNG-misuse warnings and errors to suggest futurize() options
   rng_warned <- FALSE
   withCallingHandlers({

@@ -15,6 +15,10 @@
    `futurize()` call to be ignored, e.g. `seed = TRUE` in
    `pblapply(pblapply(xs, f) |> futurize(), g) |> futurize(seed = TRUE)`.
 
+ * The options of an outer `futurize()` call could override the options
+   of an inner `futurize()` call, e.g. `seed = TRUE` was ignored in
+   `pblapply(lapply(xs, f) |> futurize(seed = TRUE), g) |> futurize()`.
+
 
 # Version 1.3.0 [2026-12-21]
 

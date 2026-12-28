@@ -109,5 +109,44 @@ n <- created() - n0
 print(n)
 stopifnot(length(y) == 4L, n == 1L + 4L)
 
+message("The options of an outer futurize() call do not affect an inner one")
+rng_fcn <- function(x) rnorm(1)
+
+## An inner call via 'future.apply', with option 'seed' specified
+y <- local({
+  oopts <- options(future.rng.onMisuse = "error")
+  on.exit(options(oopts))
+  pblapply(lapply(1:2, rng_fcn) |> futurize(seed = TRUE), identity) |> futurize()
+})
+stopifnot(length(y) == 2L)
+
+## An inner call via 'future.apply', with option 'chunk_size' specified
+n0 <- created()
+y <- pblapply(lapply(1:4, identity) |> futurize(chunk_size = 1L), identity) |> futurize(chunk_size = 4L)
+n <- created() - n0
+print(n)
+stopifnot(identical(y, as.list(1:4)), n == 4L + 1L)
+
+## An inner call via makeClusterFuture(), with option 'seed' specified
+if (getRversion() >= "4.4.0" && requireNamespace("boot")) {
+  y <- local({
+    oopts <- options(future.rng.onMisuse = "error")
+    on.exit(options(oopts))
+    pblapply({
+      b <- boot::boot(1:10, function(data, idxs) mean(data[idxs]) + rnorm(1), R = 4L) |> futurize(seed = TRUE)
+      1:2
+    }, identity) |> futurize()
+  })
+  stopifnot(identical(y, list(1L, 2L)))
+}
+
+message("Disposable options that are not from futurize() are respected")
+y <- local({
+  oopts <- options(future.rng.onMisuse = "error")
+  on.exit(options(oopts))
+  { lapply(1:2, rng_fcn) |> futurize() } %seed% TRUE
+})
+stopifnot(length(y) == 2L, is.null(getOption("future.disposable")))
+
 plan(sequential)
 } ## if (requireNamespace("pbapply") && requireNamespace("future.apply"))
