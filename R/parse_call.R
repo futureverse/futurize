@@ -35,22 +35,24 @@ parse_call <- function(call, envir = parent.frame(), what = "transpiler", debug 
     namespace <- NULL
     fcn <- call
   } else if (is.call(call)) {
-    stopifnot(length(call) == 3L)
     ## Examples: base::lapply(...), purrr::map(...)
-    ## Not supported: base:::lapply(), baseenv()$lapply(...), ...
+    ## Not supported: base:::lapply(), baseenv()$lapply(...),
+    ## (function(x) x)(...), f(...)(...), ...
     op <- call[[1]]
+    code <- paste(deparse(call), collapse = " ")
     if (is.symbol(op)) {
       op_name <- as.character(op)
       if (op_name == "::") {
+        stopifnot(length(call) == 3L)
       } else if (op_name == ":::") {
-        stop(sprintf("Do not know how to %s a private function: %s()", what, deparse(call)))
+        stop(sprintf("Do not know how to %s a private function: %s()", what, code))
       } else {
-        stop(sprintf("Do not know how to %s function %s()", what, deparse(call)))
+        stop(sprintf("Do not know how to %s function %s()", what, code))
       }
       namespace <- call[[2]]
       fcn <- call[[3]]
     } else {
-      stop(sprintf("Do not know how to %s object of type %s: %s()", what, sQuote(typeof(op)), deparse(call)))
+      stop(sprintf("Do not know how to %s object of type %s: %s()", what, sQuote(typeof(op)), code))
     }
   } else {
     stop(sprintf("Do not know how to %s expression: %s", what, as.character(call)))
