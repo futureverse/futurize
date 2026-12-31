@@ -73,7 +73,7 @@ fl <- cfaList(HS.model, dataList = dlist) |> futurize_and_verify()
 
 stopifnot(
   identical(class(fl), class(fl_truth)),
-  all.equal(fl@ParTable$est, fl_truth@ParTable$est)
+  all.equal(coef(fl), coef(fl_truth))
 )
 
 message("cfaList() ... done")
@@ -85,7 +85,7 @@ sl <- semList(HS.model, dataList = dlist) |> futurize_and_verify()
 
 stopifnot(
   identical(class(sl), class(sl_truth)),
-  all.equal(sl@ParTable$est, sl_truth@ParTable$est)
+  all.equal(coef(sl), coef(sl_truth))
 )
 
 message("semList() ... done")
@@ -101,7 +101,7 @@ ll <- lavaanList(HS.model, dataList = dlist,
 
 stopifnot(
   identical(class(ll), class(ll_truth)),
-  all.equal(ll@ParTable$est, ll_truth@ParTable$est)
+  all.equal(coef(ll), coef(ll_truth))
 )
 
 message("lavaanList() ... done")
@@ -127,7 +127,7 @@ sim <- lavSimulate(model = HS.model,
 
 stopifnot(
   identical(class(sim), class(sim_truth)),
-  identical(sim@meta$ndat, sim_truth@meta$ndat)
+  identical(ncol(coef(sim)), ncol(coef(sim_truth)))
 )
 
 message("lavSimulate() ... done")
